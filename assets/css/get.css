@@ -1,0 +1,9 @@
+/* /get and the root redirect: one cream card on the sky. */
+.get { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 100px 16px 32px; background: #bfe3f7 url("../img/sky-narrow@2x.webp") center bottom / cover no-repeat fixed; }
+@media (min-width: 701px) { .get { background-image: url("../img/sky@2x.webp"); } }
+.get-card { position: relative; width: min(440px, 100%); display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 78px 24px 30px; border: 3px solid #e8b573; border-radius: 40px; background: linear-gradient(#fff7e6, #fae6c2); box-shadow: 0 30px 70px rgba(51, 26, 5, .25); text-align: center; animation: modal-in .55s var(--spring) both; }
+.get-card h1 { font: 800 32px/1.1 var(--head); text-wrap: balance; }
+.get-note { color: var(--body); font-weight: 700; font-size: 17px; line-height: 1.45; }
+.get-card .stores { flex-direction: column; align-items: center; gap: 10px; }
+.get-home { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; padding: 6px; }
+.root-links { display: flex; gap: 12px; }

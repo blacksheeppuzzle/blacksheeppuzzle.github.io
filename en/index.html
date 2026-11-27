@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Black Sheep: Logic Puzzle, a cozy game with sheep</title>
+  <meta name="description" content="Fill the board with black and white sheep, follow three simple rules, and solve hundreds of handcrafted levels. Free to play on iPhone and iPad.">
+  <meta name="theme-color" content="#bfe3f7">
+  <link rel="canonical" href="https://blacksheeppuzzle.github.io/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Black Sheep: Logic Puzzle, a cozy game with sheep">
+  <meta property="og:description" content="Fill the board with black and white sheep, follow three simple rules, and solve hundreds of handcrafted levels. Free to play on iPhone and iPad.">
+  <meta property="og:url" content="https://blacksheeppuzzle.github.io/en/">
+  <meta property="og:image" content="https://blacksheeppuzzle.github.io/assets/img/og-en.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://blacksheeppuzzle.github.io/en/">
+  <link rel="alternate" hreflang="tr" href="https://blacksheeppuzzle.github.io/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://blacksheeppuzzle.github.io/">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="../assets/img/sky.webp" imagesrcset="../assets/img/sky.webp 1x, ../assets/img/sky@2x.webp 2x" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="preload" as="image" href="../assets/img/sky-narrow.webp" imagesrcset="../assets/img/sky-narrow.webp 1x, ../assets/img/sky-narrow@2x.webp 2x" media="(max-width: 700px)" fetchpriority="high">
+  <style>
+@font-face { font-family: "Baloo 2"; src: url("../assets/fonts/baloo2.woff2") format("woff2"); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../assets/fonts/nunito.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "BS Inter"; src: url("../assets/fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "BS Inter"; src: url("../assets/fonts/inter-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+--brown: #613310;
+--body: #7a4a26;
+--soft: #8a6a4d;
+--cream: #fff3df;
+--tan: #e7b672;
+--line: #f3e3c6;
+--spring: cubic-bezier(.34, 1.56, .64, 1);
+--head: "Baloo 2", "Nunito", system-ui, sans-serif;
+--text: "Nunito", system-ui, -apple-system, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+html.locked { overflow: hidden; }
+body { margin: 0; overflow-x: clip; background: #fff; color: var(--brown); font-family: var(--text); font-weight: 600; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+:where(img) { height: auto; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid #1d6fd6; outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+[hidden] { display: none !important; }
+.narrow { display: none !important; }
+section[id], header[id] { scroll-margin-top: 8px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 50; padding: 10px 16px; border-radius: 99px; background: #fff; font-weight: 800; }
+.skip:focus { top: 12px; }
+.bouncy { transition: scale .45s var(--spring), translate .45s var(--spring), box-shadow .3s ease, background-color .2s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (hover: hover) {
+.bouncy:hover { scale: 1.06; translate: 0 -3px; }
+}
+.bouncy:active { scale: .95; translate: 0 0; transition-duration: .09s; }
+.nope { animation: nope .45s ease; }
+@keyframes nope { 20% { rotate: -3deg; } 40% { rotate: 3deg; } 60% { rotate: -2deg; } 80% { rotate: 1deg; } }
+.js [data-pop] { opacity: 0; transform: translateY(24px) scale(.92); transition: opacity .45s ease var(--d, 0s), transform .75s var(--spring) var(--d, 0s); }
+.js [data-pop].in { opacity: 1; transform: none; }
+.stores { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.store { display: inline-flex; align-items: center; gap: 14px; min-height: 63px; padding: 12px 28px 12px 22px; border: 1.5px solid; border-radius: 18px; box-shadow: 0 8px 11px -10px rgba(51, 26, 5, .5), 0 8px 11px rgba(51, 26, 5, .05); font-family: "BS Inter", -apple-system, sans-serif; font-weight: 400; line-height: 1.1; white-space: nowrap; cursor: pointer; user-select: none; }
+.store img { width: 30px; height: 30px; flex: none; }
+.store-text { display: flex; flex-direction: column; align-items: flex-start; }
+.store small { font-size: 13px; letter-spacing: .26px; }
+.store strong { font-size: 20px; font-weight: 600; letter-spacing: -.2px; }
+.store-apple { background: #fff; border-color: #fff; color: #000; }
+.store-play { background: #0a0708; border-color: #3b3338; color: #fff; padding-right: 12px; }
+.store-play[aria-disabled="true"] { cursor: default; }
+.soon { padding: 5px 10px; border-radius: 99px; background: #f5932a; color: #fff; font: 800 12px/1.1 var(--text); letter-spacing: .48px; }
+.android-live .soon { display: none; }
+.android-live .store-play { padding-right: 28px; }
+.when-live { display: none; }
+.android-live .when-live { display: block; }
+.android-live .when-soon { display: none; }
+.pill-orange { display: inline-flex; align-items: center; justify-content: center; padding: 12px 26px 14px; border: 2px solid #d9660f; border-radius: 99px; background: linear-gradient(#ffb14e, #f5932a); box-shadow: inset 0 -5px 0 rgba(217, 102, 15, .48); color: #fff; font: 800 20px/1.1 var(--head); text-shadow: 0 1px 2px rgba(122, 52, 0, .35); white-space: nowrap; }
+.nav { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 1200px; margin: 0 auto; padding: 8px 0; }
+.logo { display: block; flex: none; }
+.logo img { width: 128px; height: auto; aspect-ratio: 128 / 82; }
+.nav-links { display: flex; gap: 36px; margin: 0 auto 0 32px; font-weight: 800; font-size: 17px; line-height: 1.2; white-space: nowrap; }
+.nav-links a { display: inline-block; padding: 8px 0; }
+.nav-actions { display: flex; align-items: center; gap: 16px; }
+.lang-pill { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: 99px; background: rgba(255, 255, 255, .72); font-size: 15px; line-height: 1.2; white-space: nowrap; }
+.lang-pill a { padding: 7px 8px; border-radius: 99px; font-weight: 700; color: #83603f; }
+.lang-pill a[aria-current] { font-weight: 800; color: var(--brown); }
+.lang-pill span { color: #c9a27a; }
+.menu-btn { display: none; width: 48px; height: 48px; border-radius: 99px; background: rgba(255, 255, 255, .85); font: 900 18px/1 var(--text); }
+.back { padding: 9px 16px; border-radius: 99px; background: rgba(255, 255, 255, .85); font-weight: 900; font-size: 15px; line-height: 1.25; white-space: nowrap; }
+.eyebrow { font-size: 15px; font-weight: 800; letter-spacing: 2.1px; line-height: 1.25; }
+.footer { background: #4a2a12; border-radius: 36px 36px 0 0; padding: 72px 80px 40px; color: #e8c9a6; }
+.footer-in { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
+.foot-top { display: flex; justify-content: space-between; gap: 40px; }
+.foot-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.foot-brand img { width: 170px; height: auto; }
+.foot-brand p { font-size: 15px; line-height: 1.5; }
+.foot-cols { display: flex; gap: 88px; }
+.foot-col h2 { color: #f5b66a; font: 800 13px/1.25 var(--text); letter-spacing: 1.56px; margin-bottom: 6px; }
+.foot-col li a { display: inline-block; padding: 6px 0; color: #fbf1e2; font-weight: 700; font-size: 16px; line-height: 1.25; transform-origin: left center; overflow-wrap: anywhere; }
+.foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 40px; border-top: 1px solid #6e4626; font-size: 14px; }
+.foot-lang { display: inline-flex; align-items: center; gap: 6px; padding: 2px 14px; border-radius: 99px; background: #6e4626; color: #fbf1e2; font-weight: 800; font-size: 14px; white-space: nowrap; }
+.foot-lang .globe { flex: none; }
+.foot-lang a { padding: 5px 0; }
+.foot-lang a:not([aria-current]) { opacity: .88; }
+dialog { border: 0; padding: 0; background: transparent; color: var(--brown); }
+dialog::backdrop { background: rgba(42, 22, 7, .55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+dialog[open]::backdrop { animation: fade .25s ease both; }
+dialog.closing::backdrop { animation: fade .25s ease reverse both; }
+@keyframes fade { from { opacity: 0; } }
+.modal { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; overflow: auto; }
+.modal[open] { display: grid; place-items: center; padding: 96px 20px 24px; }
+.modal-card { position: relative; width: min(492px, 100%); display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 92px 44px 36px; border: 3px solid #e8b573; border-radius: 40px; background: linear-gradient(#fff7e6, #fae6c2); box-shadow: 0 30px 70px rgba(51, 26, 5, .35); text-align: center; }
+.modal[open] .modal-card { animation: modal-in .5s var(--spring) both; }
+.modal.closing .modal-card { animation: modal-out .26s cubic-bezier(.5, -.4, 1, 1) both; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(40px) scale(.78); } 40% { opacity: 1; } }
+@keyframes modal-out { to { opacity: 0; transform: translateY(30px) scale(.85); } }
+.modal-sheep { position: absolute; left: 50%; top: -83px; translate: -50% 0; width: 150px; height: auto; }
+.modal-close { position: absolute; right: -14px; top: -17px; width: 56px; height: 56px; border-radius: 99px; }
+.modal-close img { width: 56px; height: 56px; }
+.modal h2 { font: 800 40px/1 var(--head); }
+.modal-sub { max-width: 380px; color: var(--body); font-weight: 700; font-size: 17px; line-height: 1.45; }
+.qr-box { padding: 20px; border: 2px solid var(--line); border-radius: 28px; background: #fff; }
+.qr-box img { width: 220px; height: 220px; }
+.modal-or { display: flex; align-items: center; gap: 12px; color: #8f6844; font-weight: 800; font-size: 14px; line-height: 1.25; }
+.modal-or::before, .modal-or::after { content: ""; width: 90px; max-width: 14vw; height: 2px; background: #e8c9a0; }
+.stores-modal { justify-content: center; gap: 12px; }
+.stores-modal .store { min-height: 52px; gap: 11px; padding: 9px 22px 9px 18px; border-radius: 15px; }
+.stores-modal .store-play { padding-right: 10px; }
+.stores-modal .store img { width: 25px; height: 25px; }
+.stores-modal .store small { font-size: 10.7px; }
+.stores-modal .store strong { font-size: 16.4px; }
+.stores-modal .soon { font-size: 10px; padding: 4px 8px; }
+@media (max-height: 860px) {
+.modal[open] { padding-top: 76px; }
+.modal-card { gap: 12px; padding: 66px 32px 24px; }
+.modal-sheep { top: -66px; width: 120px; }
+.modal h2 { font-size: 32px; }
+.qr-box { padding: 14px; }
+.qr-box img { width: 170px; height: 170px; }
+}
+.sheet { width: 100%; max-width: 520px; margin: auto auto 0; overflow: visible; }
+.sheet-body { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 30px 24px calc(30px + env(safe-area-inset-bottom)); border: 3px solid #e8b573; border-bottom: 0; border-radius: 36px 36px 0 0; background: linear-gradient(#fff7e6, #fae6c2); }
+.sheet[open] .sheet-body { animation: sheet-in .5s var(--spring) both; }
+.sheet.closing .sheet-body { animation: sheet-out .26s ease-in both; }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes sheet-out { to { transform: translateY(100%); } }
+.sheet-body::after { content: ""; position: absolute; left: -3px; right: -3px; top: 100%; height: 60px; background: #fae6c2; }
+.sheet ul { width: 100%; display: flex; flex-direction: column; gap: 8px; padding-top: 38px; }
+.sheet li a { display: block; padding: 13px 16px; border-radius: 18px; background: #fff; text-align: center; font-weight: 800; font-size: 18px; }
+.sheet .pill-orange { width: 100%; }
+.sheet-close { position: absolute; right: 14px; top: 8px; }
+@media (max-width: 1100px) {
+.nav-links { gap: 20px; margin-left: 12px; font-size: 16px; }
+}
+@media (max-width: 920px) {
+.nav-links, .nav-actions .nav-download, .nav-actions .lang-pill { display: none; }
+.menu-btn { display: block; }
+.logo img { width: 94px; }
+.footer { padding: 56px 24px 40px; }
+.footer { text-align: center; }
+.foot-top { flex-direction: column; align-items: center; gap: 32px; }
+.foot-brand { align-items: center; }
+.foot-cols { flex-direction: column; align-items: center; gap: 28px; }
+.foot-col li a { transform-origin: center; }
+.foot-bottom { flex-direction: column; gap: 18px; padding-top: 32px; }
+}
+@media (max-width: 700px) {
+.footer { padding-inline: 24px; }
+.foot-col li a { font-size: 15px; }
+.stores { flex-direction: column; align-items: center; gap: 10px; }
+.stores .store { min-height: 54px; gap: 12px; padding: 10px 24px 10px 19px; border-radius: 15.5px; }
+.stores .store-play { padding-right: 10px; }
+.stores .store img { width: 26px; height: 26px; }
+.stores .store small { font-size: 11.2px; }
+.stores .store strong { font-size: 17.2px; }
+.stores .soon { font-size: 10.3px; padding: 4px 8.6px; }
+.modal-card { padding-inline: 22px; }
+.modal-close { right: -8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+*, *::before, *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+.bouncy:hover, .bouncy:active { scale: 1; translate: 0 0; }
+.js [data-pop] { transform: none; transition: opacity .2s ease !important; }
+}
+
+.hero { position: relative; overflow: hidden; overflow: clip; display: flex; flex-direction: column; align-items: center; padding: 8px 80px 0; border-radius: 0 0 36px 36px; background: #bfe3f7; isolation: isolate; }
+.hero-sky { position: absolute; z-index: -2; inset: -18px -10.35%; }
+.hero-sky img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 60%; }
+.clouds { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; transition: translate .8s ease-out; }
+.cloud { position: absolute; left: 0; animation: drift linear infinite; will-change: transform; }
+.cloud img { width: 100%; height: auto; }
+.cloud.c1 { top: 118px; width: 190px; opacity: .55; animation-duration: 62s; animation-delay: -9s; }
+.cloud.c2 { top: 400px; width: 112px; opacity: .5; animation-duration: 90s; animation-delay: -58s; }
+.cloud.c3 { top: 36px; width: 230px; opacity: .38; animation-duration: 44s; animation-delay: -34s; }
+@keyframes drift { from { transform: translateX(-280px); } to { transform: translateX(calc(100vw + 40px)); } }
+.balloon { position: absolute; z-index: 0; left: calc(50% + 452px); top: 236px; width: 120px; animation: float 5.5s ease-in-out 1.4s infinite backwards, appear .4s ease 1s backwards; }
+.balloon img { rotate: 6deg; width: 100%; height: auto; }
+@keyframes float { 0%, 100% { transform: translateY(-12px); } 50% { transform: translateY(12px); } }
+.hero-copy { position: relative; z-index: 2; width: 100%; max-width: 760px; display: flex; flex-direction: column; align-items: center; gap: 22px; padding-top: 56px; text-align: center; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 99px; background: rgba(255, 255, 255, .75); font-weight: 800; font-size: 15px; letter-spacing: .3px; line-height: 1.2; }
+.hero h1 { font: 800 min(88px, 8.6vw)/.97 var(--text); letter-spacing: -.04em; color: #5e3414; }
+.hero h1 > span > span { display: block; }
+.hero-sub { max-width: 680px; color: var(--body); font-size: 21px; font-weight: 600; letter-spacing: -.42px; line-height: 1.45; }
+.hero .stores { justify-content: center; }
+.hero-note { color: #76563a; font-weight: 700; font-size: 14px; line-height: 1.2; }
+.meadow { --u: clamp(.62px, .078125vw, 1px); position: relative; z-index: 1; width: calc(100% + 160px); height: calc(330 * var(--u)); }
+.m-item { position: absolute; left: calc(50% + var(--x) * var(--u)); bottom: calc(var(--b) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); translate: -50% 0; }
+.m-item img { width: 100%; height: 100%; max-width: none; }
+.meadow .bush { pointer-events: none; }
+.grass { position: absolute; pointer-events: none; left: 50%; top: calc(190 * var(--u)); width: max(calc(1520 * var(--u)), calc(100% + 40px)); height: calc(212 * var(--u)); translate: -50% 0; }
+.grass img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top; }
+.m-item.sheep { --at: var(--hide); pointer-events: none; }
+.m-item.sheep.is-peeking { --at: var(--peek); }
+.m-item.sheep.is-up { --at: var(--up); }
+.rise { display: block; width: 100%; height: 100%; transform: translateY(var(--at)); transition: transform .55s cubic-bezier(.45, 0, .3, 1); }
+.is-peeking .rise { transition: transform .6s cubic-bezier(.34, 1.35, .64, 1); }
+.is-up .rise { transition: transform .7s cubic-bezier(.34, 1.35, .64, 1); }
+.bush.is-shaking img { transform-origin: 50% 80%; animation: rustle .6s ease-in-out; }
+@keyframes rustle { 15% { transform: rotate(-3.5deg) scale(1.03, .98); } 35% { transform: rotate(3deg); } 55% { transform: rotate(-2deg) scale(.99, 1.02); } 75% { transform: rotate(1.2deg); } }
+.peek button { width: 100%; height: 100%; border-radius: 40%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.peek { z-index: 3; }
+.ground-fade { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(rgba(55, 110, 14, 0), #376a0e); pointer-events: none; }
+.tree { --u: clamp(.62px, .078125vw, 1px); position: absolute; z-index: 2; pointer-events: none; }
+.tree img { width: 100%; height: auto; transform: scaleX(-1); }
+.tree-l { left: calc(-127 * var(--u)); bottom: calc(-51 * var(--u)); width: calc(303 * var(--u)); }
+.tree-r { right: calc(-125 * var(--u)); bottom: calc(-21 * var(--u)); width: calc(278 * var(--u)); }
+.hero.offscreen *, .daily.offscreen * { animation-play-state: paused !important; }
+.hero-sky { animation: appear .4s ease-out backwards; }
+.ground-fade { animation: appear .4s ease-out .2s backwards; }
+.grass { animation: rise-in .5s cubic-bezier(.34, 1.25, .64, 1) .18s backwards; }
+.tree-l { animation: from-left .55s cubic-bezier(.34, 1.3, .64, 1) .36s backwards; }
+.tree-r { animation: from-right .55s cubic-bezier(.34, 1.3, .64, 1) .36s backwards; }
+.meadow .bush { transform-origin: 50% 100%; animation: bush-in .46s var(--spring) calc(.54s + var(--i) * .07s) backwards; }
+.m-item.sheep { animation: appear .2s linear 1.15s backwards; }
+.hero .nav { animation: appear .4s ease .66s backwards; }
+.hero-copy > * { animation: words-in .46s var(--spring) backwards; }
+.hero-copy > .chip { animation-delay: .66s; }
+.hero-copy > h1 { animation-delay: .74s; }
+.hero-copy > .hero-sub { animation-delay: .82s; }
+.hero-copy > .stores { animation-delay: .9s; }
+.hero-copy > .hero-note { animation-delay: .94s; }
+.clouds { animation: appear .4s ease 1s backwards; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes rise-in { from { transform: translateY(100%); } }
+@keyframes from-left { from { transform: translateX(-110%); } }
+@keyframes from-right { from { transform: translateX(110%); } }
+@keyframes bush-in { from { opacity: 0; transform: translateY(45%) scale(.35); } 35% { opacity: 1; } }
+@keyframes words-in { from { opacity: 0; transform: translateY(22px) scale(.86); } 40% { opacity: 1; } }
+.sec-head { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 760px; margin: 0 auto; text-align: center; }
+.sec-head.w780 { max-width: 780px; }
+.sec-head h2 { font: 800 60px/1 var(--head); letter-spacing: -.6px; text-wrap: balance; }
+.sec-head .sec-sub { max-width: 640px; color: var(--body); font-weight: 700; font-size: 19px; line-height: 1.5; }
+.sec-head.left { align-items: flex-start; text-align: left; max-width: none; }
+.how { overflow: clip; padding: 140px 80px; }
+.how .eyebrow { color: #e0770f; }
+.how-content { display: grid; grid-template-columns: 440px minmax(0, 688px); justify-content: center; align-items: center; gap: 72px; max-width: 1200px; margin: 80px auto 0; }
+.phone-col { position: relative; display: flex; justify-content: center; padding: 14px 0; }
+.glow { position: absolute; inset: -20px -60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 214, 142, .55), rgba(255, 230, 180, .28) 55%, rgba(255, 240, 210, 0) 100%); pointer-events: none; }
+.rule-cards { display: flex; flex-direction: column; gap: 20px; }
+.rule-card { display: flex; align-items: center; gap: 28px; padding: 24px 28px; border: 2px solid var(--line); border-radius: 30px; background: #fff; box-shadow: 0 14px 30px rgba(97, 51, 15, .1); }
+@media (hover: hover) { .rule-card.bouncy:hover { scale: 1.025; } }
+.rill { position: relative; flex: none; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 25px 14px; border-radius: 20px; background: #4c7a1f; }
+.pair { position: relative; display: flex; gap: 12px; }
+.mcell { position: relative; width: 46px; height: 46px; flex: none; display: grid; place-items: center; }
+.mcell .mt { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mcell .ms { position: relative; width: 92%; height: 92%; }
+.rule-card:hover .mcell .ms { animation: hop .5s ease both; }
+.rule-card:hover .mcell:nth-child(2) .ms { animation-delay: .07s; }
+.rule-card:hover .mcell:nth-child(3) .ms { animation-delay: .14s; }
+.rule-card:hover .mcell:nth-child(4) .ms { animation-delay: .21s; }
+.rbadge { position: absolute; right: -6px; top: -6px; width: 30px; height: 30px; }
+.rsign { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; translate: -50% -50%; }
+.rule-text { display: flex; flex-direction: column; gap: 8px; }
+.rule-text h3 { display: flex; align-items: center; gap: 10px; font: 800 28px/1.1 var(--head); }
+.num { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 99px; background: #f5932a; color: #fff; font-size: 18px; }
+.rule-text p { color: var(--body); font-size: 17px; line-height: 1.45; }
+.daily { --sy: 0; position: relative; overflow: hidden; overflow: clip; padding: 140px 80px 160px; background: linear-gradient(#fff 0%, #e3f3fc 18%, #cbeafb 75%, #fff 100%); }
+.daily-cloud { position: absolute; z-index: 0; left: -140px; top: 30px; width: 260px; opacity: .95; translate: 0 calc(var(--sy) * 1px); animation: cloud-sway 14s ease-in-out infinite; pointer-events: none; }
+@keyframes cloud-sway { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(60px); } }
+.daily-content { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 80px; max-width: 1200px; margin: 0 auto; }
+.daily-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.daily .eyebrow { color: #1f6f9f; }
+.daily .sec-head h2 span { display: block; }
+.streak { display: flex; gap: 12px; }
+.streak-day { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 52px; color: #76563a; font-weight: 800; font-size: 13px; line-height: 1.25; }
+.streak .day { display: block; }
+.streak .day img { width: 52px; height: 52px; }
+.js .streak .day img { opacity: .25; filter: grayscale(1); transform: scale(.72); }
+.js .streak.in .day img { animation: fill .6s var(--spring) both; animation-delay: calc(.25s + var(--i) * .22s); }
+@keyframes fill { from { opacity: .25; filter: grayscale(1); transform: scale(.72); } to { opacity: 1; filter: grayscale(0); transform: scale(1); } }
+.features { display: flex; flex-direction: column; gap: 12px; max-width: 540px; }
+.feature { display: flex; align-items: center; gap: 16px; padding: 14px 20px 14px 16px; border: 1.5px solid #fff; border-radius: 22px; background: rgba(255, 255, 255, .85); box-shadow: 0 8px 20px rgba(26, 64, 102, .06); }
+@media (hover: hover) { .feature.bouncy:hover { scale: 1.03; } }
+.feature > img { width: 48px; height: 48px; flex: none; }
+.feature h3 { font: 800 21px/1.1 var(--head); margin-bottom: 2px; }
+.feature p { color: var(--body); font-size: 16px; line-height: 1.3; }
+.island-stage { --iu: 1px; flex: none; position: relative; width: calc(500 * var(--iu)); height: calc(800 * var(--iu)); }
+.island-float { position: absolute; inset: 0; animation: island 6s ease-in-out infinite; }
+@keyframes island { 0%, 100% { transform: translateY(-10px); } 50% { transform: translateY(10px); } }
+.island { position: absolute; left: calc(-60 * var(--iu)); top: calc(500 * var(--iu)); width: calc(620 * var(--iu)); }
+.island img { width: 100%; height: auto; max-width: none; }
+.isle-sheep { position: absolute; }
+.isle-sheep img { width: 100%; height: auto; }
+.isle-white { left: calc(-18 * var(--iu)); top: calc(440 * var(--iu)); width: calc(176 * var(--iu)); }
+.isle-black { left: calc(351 * var(--iu)); top: calc(562 * var(--iu)); width: calc(168 * var(--iu)); z-index: 3; }
+.hop { display: block; transform-origin: 50% 90%; animation: isle-hop 2.4s ease-in-out infinite; }
+.isle-black .hop { animation-delay: -1.1s; }
+@keyframes isle-hop {
+0%, 55%, 100% { transform: translateY(0) scale(1); }
+62% { transform: translateY(0) scale(1.1, .9); }
+72% { transform: translateY(-26%) scale(.93, 1.09); }
+84% { transform: translateY(0) scale(1.08, .92); }
+91% { transform: translateY(-4%) scale(.98, 1.02); }
+}
+.island-stage .phone-home { position: absolute; left: calc(91 * var(--iu)); top: 0; width: calc(318 * var(--iu)); z-index: 2; }
+.phone { --tilt: 0deg; position: relative; background: #1c1517; container-type: inline-size; }
+.screen { position: relative; overflow: hidden; width: 100%; height: 100%; container-type: inline-size; }
+.js [data-rise] { opacity: 0; transform: translateY(110px) rotate(var(--from, -8deg)); transition: opacity .5s ease, transform 1s var(--spring); }
+.js [data-rise].in { opacity: 1; transform: rotate(var(--tilt)); }
+.phone-home { --from: 7deg; aspect-ratio: 318 / 668.4; padding: calc(9 / 318 * 100cqw); border-radius: calc(50 / 318 * 100cqi); box-shadow: 0 26px 50px rgba(26, 64, 102, .3); }
+.phone-home { border-radius: 50px; padding: 9px; }
+.phone-home .screen { border-radius: 42px; background: #fff; }
+.hp { --u: calc(100cqw / 300); position: absolute; inset: 0; font-size: calc(10 * var(--u)); line-height: 1.2; }
+.hp > *, .hp-bg { position: absolute; }
+.hp-bg { left: calc(-78.7 * var(--u)); top: 0; width: calc(456.6 * var(--u)); height: 100%; max-width: none; object-fit: cover; }
+.hp-avatar { left: calc(12.2 * var(--u)); top: calc(45.8 * var(--u)); width: calc(39.7 * var(--u)); height: calc(39.7 * var(--u)); overflow: hidden; border: calc(2.3 * var(--u)) solid #fff7e5; border-radius: 50%; background: #9ecc6b; }
+.hp-avatar img { width: 100%; height: 100%; }
+.hp-wool { left: calc(197 * var(--u)); top: calc(50.4 * var(--u)); display: flex; align-items: center; gap: calc(4.6 * var(--u)); padding: calc(3 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u)) calc(4.6 * var(--u)); border: calc(1.5 * var(--u)) solid var(--tan); border-radius: 99px; background: var(--cream); }
+.hp-wool img { width: calc(22.9 * var(--u)); height: calc(22.9 * var(--u)); }
+.hp-wool b { font: 800 calc(15.3 * var(--u))/1.2 var(--head); }
+.hp-side { top: calc(102.3 * var(--u)); display: flex; flex-direction: column; align-items: center; gap: calc(6 * var(--u)); width: calc(62 * var(--u)); }
+.hp-side.left { left: calc(4 * var(--u)); }
+.hp-side.right { left: calc(233.8 * var(--u)); }
+.hp-disc { position: relative; display: grid; place-items: center; width: calc(45.8 * var(--u)); height: calc(45.8 * var(--u)); border: calc(1.5 * var(--u)) solid var(--tan); border-radius: 50%; background: rgba(255, 243, 223, .94); box-shadow: 0 calc(2.3 * var(--u)) calc(4.6 * var(--u)) rgba(64, 36, 10, .2); }
+.hp-disc img { width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+.hp-disc .dot { position: absolute; right: 0; top: calc(-1.5 * var(--u)); width: calc(10.7 * var(--u)); height: calc(10.7 * var(--u)); border: calc(1.2 * var(--u)) solid #fff; border-radius: 50%; background: #e2473b; }
+.hp-label { padding: calc(1.5 * var(--u)) calc(6 * var(--u)); border-radius: calc(7.6 * var(--u)); background: var(--brown); color: #fbf8f2; font-weight: 700; font-size: calc(8.4 * var(--u)); line-height: calc(10.7 * var(--u)); white-space: nowrap; }
+.hp-hero { left: calc(43.1 * var(--u)); top: calc(149.6 * var(--u)); width: calc(214 * var(--u)); height: auto; }
+.hp-daily { left: calc(35.1 * var(--u)); top: calc(381.7 * var(--u)); width: calc(229.8 * var(--u)); display: flex; align-items: center; gap: calc(7.6 * var(--u)); padding: calc(6.5 * var(--u)) calc(9 * var(--u)); border: calc(2.3 * var(--u)) solid var(--tan); border-radius: calc(16.8 * var(--u)); background: var(--cream); box-shadow: 0 calc(3 * var(--u)) calc(7 * var(--u)) rgba(64, 36, 10, .25); }
+.hp-daily img { width: calc(42.7 * var(--u)); height: calc(42.7 * var(--u)); }
+.hp-daily-text { flex: 1; min-width: 0; display: flex; flex-direction: column; white-space: nowrap; }
+.hp-daily-text b { font-weight: 900; font-size: calc(10.7 * var(--u)); line-height: calc(13.7 * var(--u)); }
+.hp-daily-text span { font-weight: 700; font-size: calc(8.4 * var(--u)); line-height: calc(11 * var(--u)); }
+.hp-daily-play { padding: calc(6 * var(--u)) calc(10.7 * var(--u)); border-radius: calc(12.2 * var(--u)); background: #f39a1e; color: #fbf8f2; font: 700 calc(11.4 * var(--u))/calc(13.7 * var(--u)) var(--head); }
+.hp-play { left: calc(28.2 * var(--u)); top: calc(467.2 * var(--u)); width: calc(244.3 * var(--u)); height: calc(77.6 * var(--u)); display: grid; place-items: center; }
+.hp-play img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hp-play span { position: relative; color: #fbf8f2; font: 800 calc(19.2 * var(--u))/1.2 var(--head); text-shadow: 0 1px 0 rgba(64, 51, 5, .45), 0 1px 4px rgba(0, 0, 0, .48); }
+.hp-tabs { left: 0; right: 0; top: calc(575.6 * var(--u)); bottom: 0; border-top: calc(1.5 * var(--u)) solid rgba(231, 182, 114, .4); border-radius: calc(21.4 * var(--u)) calc(21.4 * var(--u)) 0 0; background: linear-gradient(#fff7e5, #f7e0b8); box-shadow: 0 calc(-3 * var(--u)) calc(10 * var(--u)) rgba(64, 36, 10, .25); }
+.hp-tab { position: absolute; display: flex; flex-direction: column; align-items: center; width: calc(66 * var(--u)); top: calc(2 * var(--u)); font-size: calc(9.9 * var(--u)); font-weight: 600; line-height: calc(13.7 * var(--u)); }
+.hp-tab img { width: calc(35 * var(--u)); height: calc(35 * var(--u)); opacity: .9; margin-bottom: calc(2 * var(--u)); }
+.hp-tab.t-home { left: calc(17 * var(--u)); top: calc(-14 * var(--u)); font-weight: 900; font-size: calc(10.7 * var(--u)); }
+.hp-tab.t-home img { width: calc(52 * var(--u)); height: calc(52 * var(--u)); padding: calc(7 * var(--u)); border: calc(2.6 * var(--u)) solid #fff7e5; border-radius: 50%; background: #6db33f; opacity: 1; }
+.hp-tab.t-map { left: calc(117 * var(--u)); }
+.hp-tab.t-shop { left: calc(217 * var(--u)); }
+.g-homebar { position: absolute; left: 50%; bottom: 1.1%; width: 31%; height: .6%; translate: -50% 0; border-radius: 99px; background: #0a0708; }
+.worlds { display: flex; flex-direction: column; gap: 56px; padding: 130px 0 140px; background: linear-gradient(#fff, #fff6e8 40%, #fff); }
+.worlds .sec-head { padding: 0 24px; max-width: 828px; }
+.worlds .eyebrow { color: #437717; }
+.rail { overflow: hidden; overflow: clip; padding: 60px 0 80px; margin: -36px 0 -56px; }
+.rail-track { display: flex; width: max-content; animation: marquee 190s linear infinite; }
+.rail:hover .rail-track, .rail:focus-within .rail-track, .rail.held .rail-track, .rail.offscreen .rail-track { animation-play-state: paused; }
+.rail:focus-visible { outline-offset: -3px; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.rail ul { display: flex; align-items: center; gap: 28px; padding-right: 28px; }
+.world { flex: none; width: 214px; rotate: -3deg; }
+.world.odd { rotate: 3deg; }
+.world-card { position: relative; width: 214px; height: 440px; overflow: hidden; border: 6px solid #fff; border-radius: 30px; background: #cfe8b0; box-shadow: 0 16px 32px rgba(97, 51, 15, .14); transition: scale .45s var(--spring), translate .45s var(--spring), box-shadow .3s; }
+@media (hover: hover) { .world-card:hover { scale: 1.04; translate: 0 -10px; box-shadow: 0 26px 40px rgba(97, 51, 15, .22); } }
+.world-card:active { scale: .96; }
+.world-card img { position: absolute; inset: -6px -6px -30px; width: calc(100% + 12px); height: calc(100% + 36px); max-width: none; object-fit: cover; object-position: top; }
+.world-name { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; padding: 7px 16px; border-radius: 99px; background: rgba(255, 255, 255, .94); font-weight: 800; font-size: 15px; line-height: 1.25; white-space: nowrap; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; width: calc(100% - 48px); max-width: 1000px; margin: 0 auto; }
+.stats li { display: flex; }
+.stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 18px 12px; border: 2px solid var(--line); border-radius: 24px; background: #fff; text-align: center; }
+.stat b { font: 800 32px/1.05 var(--head); }
+.stat > span { color: #76563a; font-weight: 700; font-size: 15px; line-height: 1.25; }
+.cozy { padding: 120px 80px 140px; }
+.cozy .eyebrow { color: #8a45a8; }
+.cozy-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; gap: 24px; max-width: 1200px; margin: 120px auto 0; }
+.cozy-cards li { display: flex; }
+.cozy-card { position: relative; flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 330px; padding: 150px 26px 32px; border-radius: 34px; }
+.cozy-card.tint-green { background: #e6f4d7; }
+.cozy-card.tint-peach { background: #ffebd3; }
+.cozy-card.tint-lilac { background: #ede3fa; }
+.cozy-card.tint-sky { background: #ddf0fb; }
+.cozy-sheep { position: absolute; left: 50%; top: -34px; translate: -50% 0; width: 160px; height: 160px; }
+.cozy-sheep img { width: 100%; height: 100%; transform-origin: 50% 90%; }
+.cozy-card:hover .cozy-sheep img, .cozy-card.wiggle .cozy-sheep img { animation: wiggle .8s ease both; }
+@keyframes wiggle {
+15% { transform: rotate(-11deg) scale(1.08, .94); }
+35% { transform: rotate(9deg) scale(.96, 1.06) translateY(-6px); }
+55% { transform: rotate(-6deg) scale(1.03, .98); }
+75% { transform: rotate(3deg); }
+}
+.cozy-card h3 { font: 800 26px/1.1 var(--head); }
+.cozy-card p { color: var(--body); font-size: 16px; line-height: 1.45; }
+.cta { padding: 20px 80px 150px; }
+.cta-panel { position: relative; overflow: hidden; overflow: clip; display: flex; align-items: center; gap: 64px; max-width: 1240px; margin: 0 auto; padding: 100px 88px 140px; border-radius: 48px; background: #ffc98a; isolation: isolate; }
+.cta-sky { position: absolute; z-index: -1; inset: -34% -2.4% -12%; }
+.cta-sky img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.qr-card { flex: none; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 22px 18px; border-radius: 30px; background: #fff; box-shadow: 0 18px 40px rgba(97, 51, 15, .2); rotate: 3deg; }
+@media (hover: hover) { .qr-card.bouncy:hover { rotate: 0deg; } }
+.qr-card { transition: scale .45s var(--spring), translate .45s var(--spring), rotate .45s var(--spring); }
+.qr-card img { width: 180px; height: 180px; }
+.qr-card p { font-weight: 800; font-size: 15px; line-height: 1.25; }
+.cta-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.cta h2 { font: 800 72px/.95 var(--head); letter-spacing: -.72px; }
+.cta-copy > p { max-width: 480px; color: var(--body); font-weight: 700; font-size: 19px; line-height: 1.5; }
+.peeker { position: absolute; z-index: 1; bottom: 0; pointer-events: none; translate: 0 35%; transition: translate .6s var(--spring); }
+.peeker img { width: 100%; height: auto; }
+@media (hover: hover) { .cta-panel:hover .peeker { translate: 0 28%; } }
+.peeker-black { right: 330px; width: 214px; }
+.peeker-white { right: 24px; width: 244px; transition-delay: .05s; }
+@media (max-width: 1280px) {
+.how-content { grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 48px; }
+.island-stage { --iu: .86px; }
+.daily-content { gap: 48px; }
+}
+@media (max-width: 1100px) {
+.hero, .how, .cozy { padding-inline: 32px; }
+.meadow { width: calc(100% + 64px); }
+.daily { padding-inline: 32px; }
+.cta { padding-inline: 24px; }
+.sec-head h2 { font-size: 50px; }
+.rule-card { flex-direction: column; text-align: center; gap: 16px; }
+.rule-text { align-items: center; }
+.island-stage { --iu: .72px; }
+.cozy-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
+.cta-panel { gap: 36px; padding: 80px 40px 180px; }
+.cta h2 { font-size: 56px; }
+.peeker-black { right: auto; left: 42%; }
+}
+@media (max-width: 1010px) { .balloon { display: none; } }
+@media (max-width: 900px) {
+.how-content { grid-template-columns: minmax(0, 620px); gap: 40px; }
+.daily-content { flex-direction: column; gap: 48px; }
+.daily-copy { max-width: 620px; width: 100%; }
+.island-stage { --iu: .9px; }
+}
+@media (max-width: 700px) {
+.narrow { display: block !important; }
+span.narrow { display: inline !important; }
+.wide { display: none !important; }
+.hero { padding: 8px 16px 0; }
+.hero .nav { padding: 8px 0; }
+.hero-sky { inset: 0 0 -138px; }
+.hero-sky img { object-position: 50% 50%; }
+.tree, .balloon { display: none; }
+.cloud.c2, .cloud.c3 { display: none; }
+.cloud.c1 { top: 70px; width: 120px; }
+.hero-copy { gap: 16px; padding: 24px 8px 0; }
+.chip { font-size: 14px; padding: 7px 16px; }
+.chip img { width: 14px; height: 14px; }
+.hero h1 { font-size: min(48px, 12.3vw); }
+.hero-sub { font-size: 16px; letter-spacing: -.32px; }
+.hero-note { display: none; }
+.meadow { --u: min(1.45px, .25641vw); width: calc(100% + 32px); height: calc(200 * var(--u)); }
+.m-item { left: calc(50% + var(--mx) * var(--u)); bottom: calc(var(--mb) * var(--u)); width: calc(var(--mw) * var(--u)); height: calc(var(--mh) * var(--u)); }
+.m-item.sheep { --at: var(--mhide); }
+.m-item.sheep.is-peeking { --at: var(--mpeek); }
+.m-item.sheep.is-up { --at: var(--mup); }
+.grass { top: auto; bottom: calc(-8 * var(--u)); width: calc(450 * var(--u)); height: calc(72 * var(--u)); }
+.ground-fade { height: 32px; }
+.sec-head { gap: 10px; }
+.sec-head h2 { font-size: 40px; letter-spacing: -.4px; }
+.sec-head .sec-sub { font-size: 16px; }
+.eyebrow { font-size: 13px; letter-spacing: 1.82px; }
+.how { padding: 96px 16px; }
+.how-content { margin-top: 40px; }
+.glow { inset: 0 -16px; }
+.phone-col { margin-inline: -8px; }
+.rule-cards { gap: 16px; }
+.rule-card { padding: 22px; }
+.rill { align-self: stretch; }
+.rule-text h3 { font-size: 25px; }
+.rule-text p { font-size: 16px; }
+.daily { padding: 96px 16px 80px; }
+.daily-cloud { width: 110px; left: -62px; top: 22px; opacity: .8; }
+.daily .sec-head h2 span { display: inline; }
+.daily-copy { gap: 24px; }
+.streak { justify-content: space-between; gap: 4px; }
+.streak-day, .streak .day img { width: 42.6px; }
+.streak .day img { height: 42.6px; }
+.feature h3 { font-size: 20px; }
+.feature { padding: 14px 18px; }
+.island-stage { --iu: min(1.2px, calc((100vw - 32px) / 358)); height: calc(620 * var(--iu)); width: calc(358 * var(--iu)); }
+.island-stage .phone-home { left: calc(51 * var(--iu)); top: calc(16 * var(--iu)); width: calc(256 * var(--iu)); padding: calc(8 * var(--iu)); border-radius: calc(40 * var(--iu)); }
+.phone-home .screen { border-radius: calc(33 * var(--iu)); }
+.island { left: calc(27 * var(--iu)); top: calc(463 * var(--iu)); width: calc(304 * var(--iu)); }
+.isle-white { display: none; }
+.isle-black { left: calc(186 * var(--iu)); top: calc(484 * var(--iu)); width: calc(90 * var(--iu)); }
+.worlds { gap: 36px; padding: 96px 0; }
+.worlds .sec-head { padding: 0 16px; }
+.rail { padding: 52px 0 64px; margin: -36px 0 -48px; }
+.rail ul { gap: 16px; padding-right: 16px; }
+.world, .world-card { width: 154px; }
+.world-card { height: 317px; border-width: 4.3px; border-radius: 21.6px; }
+.world-card img { inset: -4px -4px -22px; width: calc(100% + 8px); height: calc(100% + 26px); }
+.world-name { bottom: 17px; padding: 5px 11.5px; font-size: 11px; }
+.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: calc(100% - 32px); }
+.cozy { padding: 96px 16px 80px; }
+.cozy-cards { grid-template-columns: minmax(0, 430px); justify-content: center; margin-top: 80px; row-gap: 40px; }
+.cozy-card { min-height: 253px; padding-bottom: 28px; }
+.cta { padding: 8px 16px 80px; }
+.cta-panel { flex-direction: column; gap: 0; padding: 48px 20px 140px; border-radius: 36px; text-align: center; }
+.cta-sky { inset: 0; }
+.qr-card { display: none; }
+.cta-copy { align-items: center; gap: 14px; }
+.cta h2 { font-size: 42px; }
+.cta-copy > p { max-width: 260px; font-size: 16px; }
+.peeker-black { left: 5%; right: auto; width: min(180px, 44%); }
+.peeker-white { right: 3%; width: min(192px, 47%); }
+}
+@media (prefers-reduced-motion: reduce) {
+.clouds { display: none; }
+.daily-cloud { translate: 0 0; }
+.js .streak .day img { opacity: 1; filter: none; transform: none; }
+.js [data-rise] { opacity: 1; transform: none; }
+.rail { overflow-x: auto; }
+.rail ul[aria-hidden] { display: none; }
+.rail ul { padding-left: 28px; }
+}
+
+.phone-game { --tilt: -4deg; --screen-r: 44px; width: 330px; aspect-ratio: 330 / 692; padding: 10px; border-radius: 54px; box-shadow: 0 30px 50px rgba(26, 51, 13, .28); z-index: 1; }
+.js .phone-game.in.playing { transform: rotate(0deg); }
+.phone-game .screen { overflow: hidden; overflow: clip; border-radius: var(--screen-r); background: #1c1517; }
+.game, .g-play, .g-start, .g-rules, .g-win { border-radius: inherit; }
+.game { --u: calc(100cqw / 310); position: absolute; inset: 0; font-size: calc(12 * var(--u)); line-height: 1.25; text-align: center; user-select: none; -webkit-user-select: none; }
+.g-bg { position: absolute; left: 50%; top: 0; width: calc(471.8 * var(--u)); height: 100%; max-width: none; translate: -50% 0; object-fit: cover; }
+.g-play { position: absolute; inset: 0; background: #cce580; clip-path: inset(1px round calc(var(--screen-r) - 1px)); }
+.g-top { position: absolute; left: calc(85.6 * var(--u)); top: calc(48 * var(--u)); width: calc(138.8 * var(--u)); height: calc(46.3 * var(--u)); }
+.g-board-sign { position: absolute; inset: 0; width: 100%; height: 100%; }
+.g-title { position: absolute; left: 0; right: 0; top: calc(16.6 * var(--u)); color: #fbf8f2; font: 800 calc(17.4 * var(--u))/calc(22 * var(--u)) var(--head); text-shadow: 0 calc(1.6 * var(--u)) 0 rgba(82, 41, 13, .9); }
+.g-chips { position: absolute; left: calc(10 * var(--u)); right: calc(10 * var(--u)); top: calc(130 * var(--u)); display: flex; flex-wrap: wrap; justify-content: center; gap: calc(6 * var(--u)); }
+.rchip { display: inline-flex; align-items: center; gap: calc(6 * var(--u)); padding: calc(5 * var(--u)) calc(12 * var(--u)) calc(5 * var(--u)) calc(8 * var(--u)); border-radius: 99px; background: rgba(255, 243, 223, .92); box-shadow: 0 calc(2 * var(--u)) calc(5 * var(--u)) rgba(77, 46, 13, .18); font-weight: 700; font-size: calc(11 * var(--u)); white-space: nowrap; }
+.rchip img { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.rchip b { font-weight: 900; }
+.g-board { position: absolute; left: calc(13 * var(--u)); top: calc(196 * var(--u)); width: calc(284 * var(--u)); height: calc(284 * var(--u)); }
+.g-backing { position: absolute; left: 5%; right: 5%; top: 6.4%; bottom: 5.2%; border-radius: calc(8 * var(--u)); background: #4c7a1f; }
+.g-grid, .g-grid .row { display: contents; }
+.cell { position: absolute; left: calc(8.448% + var(--c) * 21.052%); top: calc(8.448% + var(--r) * 21.052%); width: 19.944%; height: 19.944%; border-radius: 24%; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.cell:focus-visible { outline: calc(3 * var(--u)) solid #fff; outline-offset: 0; box-shadow: 0 0 0 calc(5 * var(--u)) #1d6fd6; z-index: 4; }
+.cell-in { position: absolute; inset: 0; display: block; transition: scale .12s var(--spring); }
+.cell:active .cell-in { scale: .92; }
+.cell[data-fixed]:active .cell-in { scale: 1; }
+@media (hover: hover) { .cell:not([aria-disabled]):hover .tile { filter: brightness(1.09); } }
+.cell .tile { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 24%; transition: filter .15s; }
+.cell .fence { position: absolute; left: -3.1%; top: -2.9%; width: 106%; height: 106%; max-width: none; pointer-events: none; }
+.sheep-slot { position: absolute; z-index: 1; inset: 4.7%; transform-origin: 50% 100%; }
+.sheep-slot img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sheep-slot .entering { animation: drop .28s ease-out both; }
+@keyframes drop {
+0% { opacity: 0; transform: translateY(-18%) scale(.7); }
+25% { opacity: 1; }
+50% { transform: translateY(3%) scale(1.14, .94); }
+70% { transform: translateY(0) scale(1.05, 1.02); }
+100% { transform: none; }
+}
+.sheep-slot .leaving { animation: leave .14s ease-in both; }
+@keyframes leave { to { opacity: 0; transform: scale(.6); } }
+.sheep-slot .puff { animation: puff .3s ease-out both; }
+@keyframes puff { from { opacity: .9; transform: scale(.5); } to { opacity: 0; transform: scale(1.2); } }
+.sheep-slot.hop { animation: hop .36s ease-in-out; }
+@keyframes hop { 0%, 100% { transform: none; } 50% { transform: translateY(-17%) scale(.94, 1.08); } }
+.sheep-slot .sway { animation: sway .8s ease-in-out; transform-origin: 50% 90%; }
+@keyframes sway { 25% { rotate: -8deg; } 60% { rotate: 7deg; } 80% { rotate: -3deg; } }
+.cell .cell-in::after { content: ""; position: absolute; inset: 0; border-radius: 24%; background: rgba(229, 72, 59, .34); box-shadow: inset 0 0 0 calc(2.5 * var(--u)) rgba(229, 72, 59, .9); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.cell.error .cell-in::after { opacity: 1; animation: red .6s ease; }
+@keyframes red { 0% { opacity: 0; } 35% { opacity: 1; } 65% { opacity: .55; } }
+.cell.shake { animation: shake .3s linear; }
+@keyframes shake { 8% { transform: translateX(7.3%); } 25% { transform: translateX(-6%); } 42% { transform: translateX(4.6%); } 58% { transform: translateX(-3.3%); } 75% { transform: translateX(2%); } 92% { transform: translateX(-.6%); } }
+.cell .badge-error { position: absolute; z-index: 2; right: -3%; top: -3%; width: 34%; height: 34%; animation: pop-in .28s var(--spring) both; }
+.cell .badge-lock { position: absolute; z-index: 2; left: 0; bottom: 0; width: 32%; height: auto; animation: pop-in .28s var(--spring) both; }
+.cell .ring { position: absolute; z-index: 1; inset: 0; border: calc(3 * var(--u)) solid #ffe34d; border-radius: 24%; background: rgba(255, 227, 77, .05); animation: ring 1.2s ease-in-out infinite; pointer-events: none; }
+@keyframes ring { 50% { transform: scale(1.06); } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.4); } }
+.g-frame { position: absolute; left: -3.05%; top: -3.05%; width: 106.1%; height: 106.1%; max-width: none; pointer-events: none; z-index: 1; }
+.cell { z-index: 2; }
+.sign { position: absolute; z-index: 3; left: calc(18.42% + var(--c) * 21.052%); top: calc(18.42% + var(--r) * 21.052%); width: 8.86%; height: 8.86%; translate: -50% -50%; pointer-events: none; }
+.sign img { width: 100%; height: 100%; }
+.sign.shake img { animation: shake .3s linear; }
+.sign.error img { filter: drop-shadow(0 0 3px #e5483b) drop-shadow(0 0 2px #e5483b); }
+.js .phone-game:not(.in) .cell-in { opacity: 0; }
+.phone-game.in:not(.playing) .cell-in { animation: light .5s var(--spring) backwards; animation-delay: calc(.45s + var(--r) * .13s + var(--c) * .03s); }
+.phone-game.in:not(.playing) .sheep-slot .sheep { animation: pop-in .45s var(--spring) backwards; animation-delay: calc(.75s + var(--r) * .13s + var(--c) * .03s); }
+@keyframes light { from { opacity: 0; scale: .6; filter: brightness(1.6); } }
+.g-msg { position: absolute; z-index: 5; left: calc(14 * var(--u)); right: calc(14 * var(--u)); bottom: calc(153 * var(--u)); pointer-events: none; }
+.g-banner { display: flex; flex-direction: column; padding: calc(5 * var(--u)) calc(12 * var(--u)); border: calc(2 * var(--u)) solid #e5483b; border-radius: calc(18 * var(--u)); background: #ffebe6; box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgba(77, 20, 10, .18); text-align: left; animation: banner .28s var(--spring) both; }
+.g-banner b { font-weight: 900; font-size: calc(11.8 * var(--u)); line-height: calc(15 * var(--u)); }
+.g-banner span { font-weight: 700; font-size: calc(9.8 * var(--u)); line-height: calc(12.5 * var(--u)); }
+.g-banner.info { border-color: var(--tan); background: var(--cream); text-align: center; }
+@keyframes banner { from { opacity: 0; transform: scale(.8); } }
+.g-actions { position: absolute; left: calc(25.2 * var(--u)); top: calc(522.7 * var(--u)); width: calc(259.5 * var(--u)); display: flex; justify-content: space-between; padding: calc(9 * var(--u)) calc(11 * var(--u)); border: calc(1.6 * var(--u)) solid var(--tan); border-radius: calc(22 * var(--u)); background: rgba(255, 243, 223, .92); box-shadow: 0 calc(3 * var(--u)) calc(9 * var(--u)) rgba(77, 46, 13, .18); }
+.g-action { display: flex; flex-direction: column; align-items: center; gap: calc(3 * var(--u)); width: calc(66 * var(--u)); border-radius: calc(12 * var(--u)); font: 700 calc(11.8 * var(--u))/calc(14.2 * var(--u)) var(--head); }
+.g-action img { width: calc(33 * var(--u)); height: calc(33 * var(--u)); }
+.game-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: calc(220 * var(--u)); height: calc(62 * var(--u)); padding: 0 calc(16 * var(--u)); background: url("../assets/img/btn-long-green@2x.webp") center / 100% 100% no-repeat; color: #fbf8f2; font: 800 calc(16 * var(--u))/1 var(--head); text-align: center; text-shadow: 0 1px 0 rgba(64, 51, 5, .45), 0 1px 4px rgba(0, 0, 0, .48); -webkit-tap-highlight-color: transparent; }
+.game-btn-cream { background-image: url("../assets/img/btn-long-cream@2x.webp"); color: var(--brown); text-shadow: none; }
+.game-btn:focus-visible { outline-offset: 0; border-radius: 99px; }
+button.game-btn { transition: scale .45s var(--spring), translate .45s var(--spring); }
+@media (hover: hover) { button.game-btn:hover { scale: 1.06; translate: 0 -3px; } }
+button.game-btn:active { scale: .95; translate: 0 0; transition-duration: .09s; }
+.g-start { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: rgba(24, 40, 6, .3); }
+.g-start .play-now { width: calc(232 * var(--u)); height: calc(76 * var(--u)); font-size: calc(26 * var(--u)); animation: pulse 1.5s ease-in-out infinite; filter: drop-shadow(0 calc(8 * var(--u)) calc(10 * var(--u)) rgba(20, 30, 0, .35)); }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.09); } 55% { transform: scale(.99); } 70% { transform: scale(1.04); } }
+.g-start.leaving, .g-rules.leaving, .g-win.leaving { opacity: 0; transition: opacity .22s ease; }
+.g-start.leaving .play-now { animation: out .22s ease-in both; }
+@keyframes out { to { transform: scale(.6); opacity: 0; } }
+.g-rules { position: absolute; inset: 0; z-index: 7; display: grid; place-items: center; padding: calc(14 * var(--u)); background: rgba(0, 0, 0, .62); }
+.g-rules-card { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(9 * var(--u)); padding: calc(16 * var(--u)) calc(12 * var(--u)) calc(10 * var(--u)); border: calc(3 * var(--u)) solid #e8b573; border-radius: calc(28 * var(--u)); background: linear-gradient(#fff7e6, #fae6c2); animation: modal-in .45s var(--spring) both; }
+.g-rules-close { position: absolute; right: calc(-6 * var(--u)); top: calc(-10 * var(--u)); border-radius: 99px; }
+.g-rules-close img { width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+.g-rules h3 { font: 800 calc(20 * var(--u))/1.2 var(--head); }
+.g-rule-list { width: 100%; display: flex; flex-direction: column; gap: calc(7 * var(--u)); text-align: left; }
+.g-rule-list li { display: flex; align-items: center; gap: calc(8 * var(--u)); }
+.rpic { flex: none; display: flex; align-items: center; justify-content: center; width: calc(84 * var(--u)); padding: calc(5 * var(--u)) calc(2 * var(--u)); border-radius: calc(11 * var(--u)); background: #cfe3a3; }
+.rpic.bad { background: #fbf8f2; box-shadow: inset 0 0 0 calc(2 * var(--u)) #d8392b; }
+.rpic .rs { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.rpic img:not(.rs) { width: calc(17 * var(--u)); height: calc(17 * var(--u)); }
+.g-rule-list li > span:last-child { display: flex; flex-direction: column; }
+.g-rule-list b { font: 700 calc(13 * var(--u))/1.25 var(--head); }
+.g-rule-list li > span:last-child > span { font-weight: 700; font-size: calc(10.2 * var(--u)); line-height: 1.3; }
+.g-controls { width: 100%; padding: calc(9 * var(--u)) calc(11 * var(--u)); border-radius: calc(16 * var(--u)); background: #fff9ee; text-align: left; font-size: calc(10.5 * var(--u)); font-weight: 700; line-height: 1.4; }
+.g-controls b { font: 700 calc(13 * var(--u))/1.4 var(--head); }
+.g-controls ul { list-style: disc; padding-left: calc(14 * var(--u)); }
+.g-controls p { margin-top: calc(3 * var(--u)); color: #76563a; font-size: calc(9.6 * var(--u)); }
+.g-rules .game-btn { width: calc(190 * var(--u)); height: calc(52 * var(--u)); }
+.g-win { --w: calc(var(--u) * .86); position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; overflow: hidden; background: rgba(0, 0, 0, .7); animation: fade .25s ease both; }
+.g-win-stage { display: flex; flex-direction: column; align-items: center; gap: calc(12 * var(--w)); padding-top: calc(24 * var(--w)); animation: celebrate .55s cubic-bezier(.34, 1.7, .64, 1) both; }
+@keyframes celebrate { from { opacity: 0; transform: scale(.6) translateY(30px); } 40% { opacity: 1; } }
+.g-win-card { position: relative; width: calc(330 * var(--w)); display: flex; flex-direction: column; align-items: center; padding: calc(38 * var(--w)) 0 calc(50 * var(--w)); }
+.g-panel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.g-ribbon { position: absolute; left: calc(-5 * var(--w)); top: calc(-24 * var(--w)); width: calc(340 * var(--w)); height: calc(95 * var(--w)); }
+.g-ribbon img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.g-ribbon h3 { position: absolute; left: calc(40 * var(--w)); right: calc(40 * var(--w)); top: calc(21 * var(--w)); color: #fbf8f2; font: 800 calc(22 * var(--w))/calc(28 * var(--w)) var(--head); text-shadow: 0 calc(2 * var(--w)) 0 rgba(82, 41, 13, .9); }
+.g-win-sheep { position: relative; width: calc(181 * var(--w)); height: calc(181 * var(--w)); }
+.g-win-confetti { position: absolute; left: 50%; top: calc(54 * var(--w)); width: calc(300 * var(--w)); height: auto; translate: -50% 0; pointer-events: none; animation: throw 1.4s ease-out .1s both; }
+@keyframes throw { 0% { opacity: 0; transform: scale(.4) translateY(40px); } 20% { opacity: 1; } 75% { opacity: 1; transform: scale(1.08); } 100% { opacity: 0; transform: scale(1.1) translateY(20px); } }
+.g-win-chips { position: relative; display: flex; gap: calc(6 * var(--w)); margin-bottom: calc(10 * var(--w)); }
+.g-win-chips span { padding: calc(3 * var(--w)) calc(10 * var(--w)); border-radius: 99px; background: #fff; font-weight: 800; font-size: calc(13 * var(--w)); }
+.g-win-buttons { position: relative; display: flex; flex-direction: column; align-items: center; gap: calc(6 * var(--w)); }
+.g-win .game-btn { width: calc(229 * var(--w)); height: calc(70 * var(--w)); font-size: calc(17 * var(--w)); }
+.g-win a.game-btn[aria-disabled="true"] { cursor: default; opacity: .5; }
+.g-win .game-btn-cream { width: calc(220 * var(--w)); height: calc(60 * var(--w)); }
+.confetti { position: absolute; left: 50%; top: 38%; pointer-events: none; z-index: 2; }
+.confetti i { position: absolute; width: calc(7 * var(--u)); height: calc(12 * var(--u)); border-radius: 2px; animation: bit 1.4s cubic-bezier(.15, .7, .5, 1) .15s both; }
+@keyframes bit {
+0% { opacity: 0; transform: translate(0, 0); }
+10% { opacity: 1; }
+70% { opacity: 1; transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u))) rotate(var(--a)); }
+100% { opacity: 0; transform: translate(calc(var(--x) * var(--u)), calc((var(--y) + 50) * var(--u))) rotate(var(--a)); }
+}
+@media (max-width: 1280px) { .phone-game { width: min(330px, 100%); } }
+@media (max-width: 900px) { .phone-game { --screen-r: 40px; width: min(360px, 100%); border-radius: 50px; } }
+@media (max-width: 700px) {
+.phone-game { --tilt: -1.5deg; --from: -5deg; --screen-r: 39px; width: min(370px, calc(100vw - 24px)); padding: 7px; border-radius: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+.js .phone-game.in { transform: none; }
+.js .phone-game:not(.in) .cell-in { opacity: 1; }
+.confetti, .g-win-confetti { display: none; }
+}
+</style>
+  <script>document.documentElement.className = "js";</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero" data-hero>
+  <div class="hero-sky" aria-hidden="true"><picture>
+    <source media="(max-width: 700px)" srcset="../assets/img/sky-narrow.webp 1x, ../assets/img/sky-narrow@2x.webp 2x">
+    <img src="../assets/img/sky.webp" srcset="../assets/img/sky.webp 1x, ../assets/img/sky@2x.webp 2x" width="1536" height="864" alt="" fetchpriority="high">
+  </picture></div>
+  <div class="clouds" aria-hidden="true"><span class="cloud c1"><img src="../assets/img/cloud.webp" srcset="../assets/img/cloud.webp 1x, ../assets/img/cloud@2x.webp 2x" width="260" height="161" alt="" loading="lazy" decoding="async"></span><span class="cloud c2"><img src="../assets/img/cloud.webp" srcset="../assets/img/cloud.webp 1x, ../assets/img/cloud@2x.webp 2x" width="260" height="161" alt="" loading="lazy" decoding="async"></span><span class="cloud c3"><img src="../assets/img/cloud.webp" srcset="../assets/img/cloud.webp 1x, ../assets/img/cloud@2x.webp 2x" width="260" height="161" alt="" loading="lazy" decoding="async"></span></div>
+  <div class="balloon" aria-hidden="true"><img src="../assets/img/balloon.webp" srcset="../assets/img/balloon.webp 1x, ../assets/img/balloon@2x.webp 2x" width="120" height="145" alt="" loading="lazy" decoding="async"></div>
+  <nav class="nav" aria-label="Main">
+  <a class="logo bouncy" href="../en/"><img src="../assets/img/logo-en.webp" srcset="../assets/img/logo-en.webp 1x, ../assets/img/logo-en@2x.webp 2x" width="128" height="82" alt="Black Sheep" decoding="async"></a>
+  <ul class="nav-links"><li><a class="bouncy" href="#how">How to play</a></li><li><a class="bouncy" href="#daily">Daily puzzle</a></li><li><a class="bouncy" href="#worlds">Worlds</a></li><li><a class="bouncy" href="../en/support.html">Support</a></li></ul>
+  <div class="nav-actions">
+    
+    <div class="lang-pill bouncy" role="group" aria-label="Language"><a href="../en/" lang="en" hreflang="en" aria-label="English" data-lang aria-current="true">EN</a><span aria-hidden="true">·</span><a href="../tr/" lang="tr" hreflang="tr" aria-label="Türkçe" data-lang>TR</a></div>
+    <a class="pill-orange nav-download bouncy" href="../get/" data-download>Download</a>
+    <button class="menu-btn bouncy" type="button" data-menu-open aria-haspopup="dialog" aria-label="Menu">☰</button>
+  </div>
+</nav>
+  <div class="hero-copy" id="main">
+    <p class="chip"><img src="../assets/img/icon-puzzle.svg" width="16" height="16" alt="">A cozy logic puzzle</p>
+    <h1><span class="wide"><span>Every flock needs</span> <span>a black sheep.</span></span><span class="narrow"><span>Every flock</span> <span>needs a</span> <span>black sheep.</span></span></h1>
+    <p class="hero-sub">Fill the board with black and white sheep, follow three simple rules, and solve hundreds of handcrafted levels.</p>
+    <div class="stores"><a class="store store-apple bouncy " data-store="apple" href="https://apps.apple.com/app/id6834761175" aria-label="Download on the App Store"><img src="../assets/img/mark-apple.svg" width="30" height="30" alt=""><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a><a class="store store-play bouncy " data-store="play" role="link" aria-disabled="true" tabindex="0" aria-label="Google Play, coming soon" data-live-label="Get it on Google Play"><img src="../assets/img/mark-google-play.svg" width="30" height="30" alt=""><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span><span class="soon">SOON</span></a></div>
+    <p class="hero-note">Free to play · No account needed · 9 languages</p>
+  </div>
+  <div class="meadow" role="group" aria-label="Sheep peeking out from the bushes">
+    <div class="m-item sheep" style="--x:17;--b:102;--w:170;--h:170;--mx:-4;--mb:60.4;--mw:96;--mh:96;--hide:56%;--peek:24%;--up:-6%;--mhide:50%;--mpeek:18%;--mup:-10%" data-sheep="white"><span class="rise"><img src="../assets/img/sheep-peek-white.webp" srcset="../assets/img/sheep-peek-white.webp 1x, ../assets/img/sheep-peek-white@2x.webp 2x" width="170" height="170" alt="" decoding="async"></span></div>
+    <div class="m-item bush" style="--x:17;--b:-91;--w:260;--h:259;--mx:-4;--mb:-31.6;--mw:136;--mh:136;--i:1" data-bush="white"><img src="../assets/img/bush-round.webp" srcset="../assets/img/bush-round.webp 1x, ../assets/img/bush-round@2x.webp 2x" width="270" height="269" alt="" decoding="async"></div>
+    <div class="m-item sheep" style="--x:-316;--b:119;--w:160;--h:160;--mx:-120;--mb:68;--mw:88;--mh:88;--hide:48%;--peek:20%;--up:-8%;--mhide:48%;--mpeek:16%;--mup:-10%" data-sheep="wink"><span class="rise"><img src="../assets/img/sheep-peek-wink.webp" srcset="../assets/img/sheep-peek-wink.webp 1x, ../assets/img/sheep-peek-wink@2x.webp 2x" width="160" height="160" alt="" decoding="async"></span></div>
+    <div class="m-item bush" style="--x:-284;--b:13;--w:400;--h:171;--mx:-115;--mb:35;--mw:170;--mh:73;--i:0" data-bush="wink"><img src="../assets/img/bush-wide.webp" srcset="../assets/img/bush-wide.webp 1x, ../assets/img/bush-wide@2x.webp 2x" width="400" height="171" alt="" decoding="async"></div>
+    <div class="m-item sheep" style="--x:336;--b:99;--w:180;--h:180;--mx:109;--mb:82;--mw:96;--mh:96;--hide:56%;--peek:22%;--up:-6%;--mhide:52%;--mpeek:16%;--mup:-10%" data-sheep="black"><span class="rise"><img src="../assets/img/sheep-peek-black.webp" srcset="../assets/img/sheep-peek-black.webp 1x, ../assets/img/sheep-peek-black@2x.webp 2x" width="180" height="180" alt="" decoding="async"></span></div>
+    <div class="m-item bush" style="--x:336;--b:-101;--w:270;--h:269;--mx:113;--mb:-14;--mw:140;--mh:140;--i:2" data-bush="black"><img src="../assets/img/bush-round.webp" srcset="../assets/img/bush-round.webp 1x, ../assets/img/bush-round@2x.webp 2x" width="270" height="269" alt="" decoding="async"></div>
+    <div class="grass"><img src="../assets/img/grass.webp" srcset="../assets/img/grass-640.webp 640w, ../assets/img/grass.webp 960w, ../assets/img/grass@2x.webp 1920w" sizes="(max-width: 700px) 118vw, (max-width: 1520px) 1520px, 100vw" width="1520" height="212" alt="" decoding="async"></div>
+    <div class="m-item peek" style="--x:-300;--b:30;--w:300;--h:270;--mx:-120;--mb:20;--mw:108;--mh:138"><button type="button" data-peek="wink" aria-label="Say hello to the winking black sheep"></button></div>
+    <div class="m-item peek" style="--x:17;--b:20;--w:240;--h:280;--mx:-4;--mb:10;--mw:116;--mh:154"><button type="button" data-peek="white" aria-label="Say hello to the white sheep"></button></div>
+    <div class="m-item peek" style="--x:336;--b:20;--w:250;--h:285;--mx:112;--mb:24;--mw:112;--mh:158"><button type="button" data-peek="black" aria-label="Say hello to the black sheep"></button></div>
+  </div>
+  <div class="ground-fade" aria-hidden="true"></div>
+  <div class="tree tree-l" aria-hidden="true"><img src="../assets/img/tree.webp" srcset="../assets/img/tree.webp 1x, ../assets/img/tree@2x.webp 2x" width="303" height="367" alt="" loading="lazy" decoding="async"></div>
+  <div class="tree tree-r" aria-hidden="true"><img src="../assets/img/tree.webp" srcset="../assets/img/tree.webp 1x, ../assets/img/tree@2x.webp 2x" width="278" height="337" alt="" loading="lazy" decoding="async"></div>
+</header>
+<main>
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="sec-head " data-pop>
+      <p class="eyebrow">HOW TO PLAY</p>
+      <h2 id="how-title">Three rules. Endless “aha!”</h2>
+      <p class="sec-sub">Easy to learn in a minute, satisfying for hundreds of levels. Every puzzle has exactly one solution. No guessing, just logic.</p>
+    </div>
+  <div class="how-content">
+    <div class="phone-col">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="phone phone-game" data-rise>
+  <div class="screen"><div class="game" data-game role="region" aria-label="Playable mini game: a 4 by 4 Black Sheep puzzle">
+    <div class="g-play" data-play-area inert>
+      <img class="g-bg" src="../assets/img/game-bg.webp" srcset="../assets/img/game-bg.webp 1x, ../assets/img/game-bg@2x.webp 2x" width="390" height="555" alt="" loading="lazy">
+      <div class="g-top"><img src="../assets/img/title-board.webp" srcset="../assets/img/title-board.webp 1x, ../assets/img/title-board@2x.webp 2x" width="139" height="46" alt="" class="g-board-sign" loading="lazy" decoding="async"><p class="g-title">Level 1</p></div>
+      <div class="g-chips"><span class="rchip"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="20" height="20" alt="" loading="lazy" decoding="async"><span><b>Tap: white · again: black</b></span></span></div>
+      <div class="g-board">
+        <div class="g-backing"></div>
+        <div class="g-grid" role="grid" aria-label="Puzzle board"><div role="row" class="row"><button type="button" role="gridcell" class="cell" style="--r:0;--c:0" data-r="0" data-c="0" tabindex="0" aria-label="Row 1, column 1, empty"><span class="cell-in"><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><span class="sheep-slot"></span></span></button><button type="button" role="gridcell" class="cell" style="--r:0;--c:1" data-r="0" data-c="1" tabindex="-1" aria-label="Row 1, column 2, black sheep, fixed" data-fixed aria-disabled="true"><span class="cell-in"><img src="../assets/img/tile-normal-b.webp" srcset="../assets/img/tile-normal-b.webp 1x, ../assets/img/tile-normal-b@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><img src="../assets/img/tile-fence.webp" srcset="../assets/img/tile-fence.webp 1x, ../assets/img/tile-fence@2x.webp 2x" width="60" height="60" alt="" class="fence" loading="lazy" decoding="async"><span class="sheep-slot"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="52" height="52" alt="" class="sheep" loading="lazy" decoding="async"></span></span></button><button type="button" role="gridcell" class="cell" style="--r:0;--c:2" data-r="0" data-c="2" tabindex="-1" aria-label="Row 1, column 3, empty"><span class="cell-in"><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><span class="sheep-slot"></span></span></button><button type="button" role="gridcell" class="cell" style="--r:0;--c:3" data-r="0" data-c="3" tabindex="-1" aria-label="Row 1, column 4, empty"><span class="cell-in"><img src="../assets/img/tile-normal-b.webp" srcset="../assets/img/tile-normal-b.webp 1x, ../assets/img/tile-normal-b@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><span class="sheep-slot"></span></span></button></div><div role="row" class="row"><button type="button" role="gridcell" class="cell" style="--r:1;--c:0" data-r="1" data-c="0" tabindex="-1" aria-label="Row 2, column 1, empty"><span class="cell-in"><img src="../assets/img/tile-normal-b.webp" srcset="../assets/img/tile-normal-b.webp 1x, ../assets/img/tile-normal-b@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><span class="sheep-slot"></span></span></button><button type="button" role="gridcell" class="cell" style="--r:1;--c:1" data-r="1" data-c="1" tabindex="-1" aria-label="Row 2, column 2, empty"><span class="cell-in"><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><span class="sheep-slot"></span></span></button><button type="button" role="gridcell" class="cell" style="--r:1;--c:2" data-r="1" data-c="2" tabindex="-1" aria-label="Row 2, column 3, white sheep, fixed" data-fixed aria-disabled="true"><span class="cell-in"><img src="../assets/img/tile-normal-b.webp" srcset="../assets/img/tile-normal-b.webp 1x, ../assets/img/tile-normal-b@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><img src="../assets/img/tile-fence.webp" srcset="../assets/img/tile-fence.webp 1x, ../assets/img/tile-fence@2x.webp 2x" width="60" height="60" alt="" class="fence" loading="lazy" decoding="async"><span class="sheep-slot"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="52" height="52" alt="" class="sheep" loading="lazy" decoding="async"></span></span></button><button type="button" role="gridcell" class="cell" style="--r:1;--c:3" data-r="1" data-c="3" tabindex="-1" aria-label="Row 2, column 4, empty"><span class="cell-in"><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><span class="sheep-slot"></span></span></button></div><div role="row" class="row"><button type="button" role="gridcell" class="cell" style="--r:2;--c:0" data-r="2" data-c="0" tabindex="-1" aria-label="Row 3, column 1, empty"><span class="cell-in"><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><span class="sheep-slot"></span></span></button><button type="button" role="gridcell" class="cell" style="--r:2;--c:1" data-r="2" data-c="1" tabindex="-1" aria-label="Row 3, column 2, white sheep, fixed" data-fixed aria-disabled="true"><span class="cell-in"><img src="../assets/img/tile-normal-b.webp" srcset="../assets/img/tile-normal-b.webp 1x, ../assets/img/tile-normal-b@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><img src="../assets/img/tile-fence.webp" srcset="../assets/img/tile-fence.webp 1x, ../assets/img/tile-fence@2x.webp 2x" width="60" height="60" alt="" class="fence" loading="lazy" decoding="async"><span class="sheep-slot"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="52" height="52" alt="" class="sheep" loading="lazy" decoding="async"></span></span></button><button type="button" role="gridcell" class="cell" style="--r:2;--c:2" data-r="2" data-c="2" tabindex="-1" aria-label="Row 3, column 3, black sheep, fixed" data-fixed aria-disabled="true"><span class="cell-in"><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><img src="../assets/img/tile-fence.webp" srcset="../assets/img/tile-fence.webp 1x, ../assets/img/tile-fence@2x.webp 2x" width="60" height="60" alt="" class="fence" loading="lazy" decoding="async"><span class="sheep-slot"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="52" height="52" alt="" class="sheep" loading="lazy" decoding="async"></span></span></button><button type="button" role="gridcell" class="cell" style="--r:2;--c:3" data-r="2" data-c="3" tabindex="-1" aria-label="Row 3, column 4, white sheep, fixed" data-fixed aria-disabled="true"><span class="cell-in"><img src="../assets/img/tile-normal-b.webp" srcset="../assets/img/tile-normal-b.webp 1x, ../assets/img/tile-normal-b@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><img src="../assets/img/tile-fence.webp" srcset="../assets/img/tile-fence.webp 1x, ../assets/img/tile-fence@2x.webp 2x" width="60" height="60" alt="" class="fence" loading="lazy" decoding="async"><span class="sheep-slot"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="52" height="52" alt="" class="sheep" loading="lazy" decoding="async"></span></span></button></div><div role="row" class="row"><button type="button" role="gridcell" class="cell" style="--r:3;--c:0" data-r="3" data-c="0" tabindex="-1" aria-label="Row 4, column 1, black sheep, fixed" data-fixed aria-disabled="true"><span class="cell-in"><img src="../assets/img/tile-normal-b.webp" srcset="../assets/img/tile-normal-b.webp 1x, ../assets/img/tile-normal-b@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><img src="../assets/img/tile-fence.webp" srcset="../assets/img/tile-fence.webp 1x, ../assets/img/tile-fence@2x.webp 2x" width="60" height="60" alt="" class="fence" loading="lazy" decoding="async"><span class="sheep-slot"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="52" height="52" alt="" class="sheep" loading="lazy" decoding="async"></span></span></button><button type="button" role="gridcell" class="cell" style="--r:3;--c:1" data-r="3" data-c="1" tabindex="-1" aria-label="Row 4, column 2, empty"><span class="cell-in"><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><span class="sheep-slot"></span></span></button><button type="button" role="gridcell" class="cell" style="--r:3;--c:2" data-r="3" data-c="2" tabindex="-1" aria-label="Row 4, column 3, white sheep, fixed" data-fixed aria-disabled="true"><span class="cell-in"><img src="../assets/img/tile-normal-b.webp" srcset="../assets/img/tile-normal-b.webp 1x, ../assets/img/tile-normal-b@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><img src="../assets/img/tile-fence.webp" srcset="../assets/img/tile-fence.webp 1x, ../assets/img/tile-fence@2x.webp 2x" width="60" height="60" alt="" class="fence" loading="lazy" decoding="async"><span class="sheep-slot"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="52" height="52" alt="" class="sheep" loading="lazy" decoding="async"></span></span></button><button type="button" role="gridcell" class="cell" style="--r:3;--c:3" data-r="3" data-c="3" tabindex="-1" aria-label="Row 4, column 4, black sheep, fixed" data-fixed aria-disabled="true"><span class="cell-in"><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="57" height="57" alt="" class="tile" loading="lazy" decoding="async"><img src="../assets/img/tile-fence.webp" srcset="../assets/img/tile-fence.webp 1x, ../assets/img/tile-fence@2x.webp 2x" width="60" height="60" alt="" class="fence" loading="lazy" decoding="async"><span class="sheep-slot"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="52" height="52" alt="" class="sheep" loading="lazy" decoding="async"></span></span></button></div></div>
+        <img src="../assets/img/board-frame.webp" srcset="../assets/img/board-frame.webp 1x, ../assets/img/board-frame@2x.webp 2x" width="301" height="301" alt="" class="g-frame" loading="lazy" decoding="async">
+        
+      </div>
+      <div class="g-msg" data-msg role="status" aria-live="polite"></div>
+      <div class="g-actions"><button type="button" class="g-action bouncy" data-action="rules"><img src="../assets/img/btn-rules.webp" srcset="../assets/img/btn-rules.webp 1x, ../assets/img/btn-rules@2x.webp 2x" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Rules</span></button><button type="button" class="g-action bouncy" data-action="hint"><img src="../assets/img/btn-hint.webp" srcset="../assets/img/btn-hint.webp 1x, ../assets/img/btn-hint@2x.webp 2x" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Hint</span></button><button type="button" class="g-action bouncy" data-action="restart"><img src="../assets/img/btn-restart.webp" srcset="../assets/img/btn-restart.webp 1x, ../assets/img/btn-restart@2x.webp 2x" width="32" height="32" alt="" loading="lazy" decoding="async"><span>Restart</span></button></div>
+    </div>
+    <span class="g-homebar" aria-hidden="true"></span>
+    <div class="g-start" data-start>
+      <button type="button" class="game-btn play-now" data-play><span>Play now</span></button>
+    </div>
+    <div class="g-rules" data-rules hidden role="dialog" aria-modal="true" aria-label="How to Play?">
+      <div class="g-rules-card">
+        <button type="button" class="g-rules-close bouncy" data-rules-close aria-label="Close"><img src="../assets/img/btn-close.webp" srcset="../assets/img/btn-close.webp 1x, ../assets/img/btn-close@2x.webp 2x" width="34" height="34" alt="" loading="lazy" decoding="async"></button>
+        <h3>How to Play?</h3>
+        <ul class="g-rule-list"><li><span class="rpic " aria-hidden="true"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="22" height="22" alt="" class="rs" loading="lazy" decoding="async"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="22" height="22" alt="" class="rs" loading="lazy" decoding="async"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="22" height="22" alt="" class="rs" loading="lazy" decoding="async"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="22" height="22" alt="" class="rs" loading="lazy" decoding="async"></span><span><b>Balance</b><span>Every row and column is half white sheep, half black sheep.</span></span></li><li><span class="rpic bad" aria-hidden="true"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="22" height="22" alt="" class="rs" loading="lazy" decoding="async"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="22" height="22" alt="" class="rs" loading="lazy" decoding="async"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="22" height="22" alt="" class="rs" loading="lazy" decoding="async"></span><span><b>No fighting</b><span>Three sheep of the same colour never stand side by side: they fight!</span></span></li><li><span class="rpic " aria-hidden="true"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="22" height="22" alt="" class="rs" loading="lazy" decoding="async"><img src="../assets/img/sign-equal.webp" srcset="../assets/img/sign-equal.webp 1x, ../assets/img/sign-equal@2x.webp 2x" width="18" height="18" alt="" loading="lazy" decoding="async"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="22" height="22" alt="" class="rs" loading="lazy" decoding="async"></span><span><b>Siblings =</b><span>Two cells tied with a rope are always the same colour.</span></span></li><li><span class="rpic " aria-hidden="true"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="22" height="22" alt="" class="rs" loading="lazy" decoding="async"><img src="../assets/img/sign-opposite.webp" srcset="../assets/img/sign-opposite.webp 1x, ../assets/img/sign-opposite@2x.webp 2x" width="18" height="18" alt="" loading="lazy" decoding="async"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="22" height="22" alt="" class="rs" loading="lazy" decoding="async"></span><span><b>Sulking ×</b><span>Two cells split by a cloud are always different colours.</span></span></li></ul>
+        <div class="g-controls"><b>Controls</b><ul><li>Tap an empty cell → white sheep</li><li>Tap it again → black sheep</li><li>Tap once more → empty again</li><li>Fenced sheep never move</li></ul><p>Keyboard: arrow keys to move, space to tap.</p></div>
+        <button type="button" class="game-btn" data-rules-close><span>Got it</span></button>
+      </div>
+    </div>
+    <div class="g-win" data-win hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="confetti" data-confetti aria-hidden="true"></div>
+      <div class="g-win-stage">
+        <div class="g-win-card">
+          <img class="g-panel" data-src="../assets/img/panel-card@2x.webp" width="330" height="412" alt="">
+          <div class="g-ribbon"><img data-src="../assets/img/ribbon@2x.webp" width="340" height="95" alt=""><h3 id="win-title" tabindex="-1">Level Complete!</h3></div>
+          <img class="g-win-sheep" data-src="../assets/img/win-sheep.webp" data-still="../assets/img/win-sheep-still.webp" width="181" height="181" alt="A black sheep celebrating">
+          <img class="g-win-confetti" data-src="../assets/img/confetti@2x.webp" width="300" height="175" alt="">
+          <p class="g-win-chips"><span data-mistakes></span><span data-hints></span></p>
+          <div class="g-win-buttons">
+            <a class="game-btn bouncy" data-win-apple href="https://apps.apple.com/app/id6834761175"><span>Get it on App Store</span></a>
+            <a class="game-btn" data-store-game="play" role="link" aria-disabled="true" data-live-label="Get it on Google Play"><span>Get it on Google Play</span></a>
+          </div>
+        </div>
+        <button type="button" class="game-btn game-btn-cream bouncy" data-again><span>Play again</span></button>
+      </div>
+    </div>
+  </div></div>
+</div>
+<script type="application/json" id="game-data">{"level":{"id":1,"rows":4,"cols":4,"fixed":[[0,1,"B"],[1,2,"W"],[2,1,"W"],[2,2,"B"],[2,3,"W"],[3,0,"B"],[3,2,"W"],[3,3,"B"]],"eq":[],"x":[],"sol":"WBBWWBWBBWBWBWWB"},"assets":"../assets/img/","text":{"phone_label":"Playable mini game: a 4 by 4 Black Sheep puzzle","level":"Level {n}","play_now":"Play now","rules":"Rules","hint":"Hint","restart":"Restart","board":"Puzzle board","cell":"Row {row}, column {col}, {state}","empty":"empty","white":"white sheep","black":"black sheep","fixed":"fixed","locked":"revealed by a hint","sign_eq":"Rope: the same colour","sign_x":"Cloud: different colours","chip_sibling":["Siblings","same colour"],"chip_sulking":["Sulking","different colours"],"chip_help":"Tap: white · again: black","color_white":"white","color_black":"black","violation_no_fighting":"Three {color} sheep side by side start a fight!","violation_balance_row":"Too many {color} sheep in this row!","violation_balance_column":"Too many {color} sheep in this column!","violation_sibling":"Siblings (=) must be the same colour!","violation_sulking":"Sulking sheep (×) must be different colours!","violation_balance_hint":"Each row and column is half white, half black.","hint_given":"Hint: row {row}, column {col} is a {state}.","rules_title":"How to Play?","rule_list":[["balance","Balance","Every row and column is half white sheep, half black sheep."],["no_fighting","No fighting","Three sheep of the same colour never stand side by side: they fight!"],["sibling","Siblings =","Two cells tied with a rope are always the same colour."],["sulking","Sulking ×","Two cells split by a cloud are always different colours."]],"controls_title":"Controls","controls":["Tap an empty cell → white sheep","Tap it again → black sheep","Tap once more → empty again","Fenced sheep never move"],"keys":"Keyboard: arrow keys to move, space to tap.","got_it":"Got it","win_title":"Level Complete!","win_mistakes":"Mistakes {n}","win_hints":"Hints {n}","win_apple":"Get it on App Store","win_play_soon":"Get it on Google Play","win_play_live":"Get it on Google Play","win_again":"Play again","win_sheep":"A black sheep celebrating","win_announce":"Level complete! Every sheep is in the right place."}}</script>
+    </div>
+    <ol class="rule-cards"><li data-pop style="--d:0.00s"><article class="rule-card bouncy">
+          <div class="rill" role="img" aria-label="Allowed: white, black, white, black"><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><img src="../assets/img/badge-check.webp" srcset="../assets/img/badge-check.webp 1x, ../assets/img/badge-check@2x.webp 2x" width="30" height="30" alt="" class="rbadge" loading="lazy" decoding="async"></div>
+          <div class="rule-text"><h3><span class="num" aria-hidden="true">1</span>Balance the flock</h3><p>Every row and column holds the same number of black and white sheep.</p></div>
+        </article></li><li data-pop style="--d:0.14s"><article class="rule-card bouncy">
+          <div class="rill" role="img" aria-label="Not allowed: three black sheep side by side"><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><img src="../assets/img/badge-error.webp" srcset="../assets/img/badge-error.webp 1x, ../assets/img/badge-error@2x.webp 2x" width="30" height="30" alt="" class="rbadge" loading="lazy" decoding="async"></div>
+          <div class="rule-text"><h3><span class="num" aria-hidden="true">2</span>No three in a row</h3><p>Never put three sheep of the same colour next to each other.</p></div>
+        </article></li><li data-pop style="--d:0.28s"><article class="rule-card bouncy">
+          <div class="rill" role="img" aria-label="Two white sheep joined by =, a black and a white sheep split by ×"><span class="pair"><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><img src="../assets/img/sign-equal.webp" srcset="../assets/img/sign-equal.webp 1x, ../assets/img/sign-equal@2x.webp 2x" width="26" height="26" alt="" class="rsign" loading="lazy" decoding="async"></span><span class="pair"><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><img src="../assets/img/sign-opposite.webp" srcset="../assets/img/sign-opposite.webp 1x, ../assets/img/sign-opposite@2x.webp 2x" width="26" height="26" alt="" class="rsign" loading="lazy" decoding="async"></span></div>
+          <div class="rule-text"><h3><span class="num" aria-hidden="true">3</span>Follow the signs</h3><p>= means the two neighbours match. × means they’re different.</p></div>
+        </article></li></ol>
+  </div>
+</section>
+<section class="daily" id="daily" aria-labelledby="daily-title">
+  <div class="daily-cloud" aria-hidden="true"><img src="../assets/img/cloud.webp" srcset="../assets/img/cloud.webp 1x, ../assets/img/cloud@2x.webp 2x" width="260" height="161" alt="" loading="lazy" decoding="async"></div>
+  <div class="daily-content">
+    <div class="daily-copy">
+      <div class="sec-head left" data-pop>
+      <p class="eyebrow">DAILY PUZZLE</p>
+      <h2 id="daily-title"><span>A fresh puzzle</span> <span>every single day.</span></h2>
+      <p class="sec-sub">Everyone gets the same puzzle, so you can compare your time with the whole flock. Come back tomorrow for a new one.</p>
+    </div>
+      <div class="streak" data-streak role="img" aria-label="A week of daily puzzles: solved on Monday, Tuesday, Wednesday, Friday and Saturday, missed on Thursday, Sunday is today"><span class="streak-day" style="--i:0"><span class="day bouncy"><img src="../assets/img/day-done.webp" srcset="../assets/img/day-done.webp 1x, ../assets/img/day-done@2x.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"></span><span>M</span></span><span class="streak-day" style="--i:1"><span class="day bouncy"><img src="../assets/img/day-done.webp" srcset="../assets/img/day-done.webp 1x, ../assets/img/day-done@2x.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"></span><span>T</span></span><span class="streak-day" style="--i:2"><span class="day bouncy"><img src="../assets/img/day-done.webp" srcset="../assets/img/day-done.webp 1x, ../assets/img/day-done@2x.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"></span><span>W</span></span><span class="streak-day" style="--i:3"><span class="day bouncy"><img src="../assets/img/day-missed.webp" srcset="../assets/img/day-missed.webp 1x, ../assets/img/day-missed@2x.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"></span><span>T</span></span><span class="streak-day" style="--i:4"><span class="day bouncy"><img src="../assets/img/day-done.webp" srcset="../assets/img/day-done.webp 1x, ../assets/img/day-done@2x.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"></span><span>F</span></span><span class="streak-day" style="--i:5"><span class="day bouncy"><img src="../assets/img/day-done.webp" srcset="../assets/img/day-done.webp 1x, ../assets/img/day-done@2x.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"></span><span>S</span></span><span class="streak-day" style="--i:6"><span class="day bouncy"><img src="../assets/img/day-today.webp" srcset="../assets/img/day-today.webp 1x, ../assets/img/day-today@2x.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"></span><span>S</span></span></div>
+      <ul class="features"><li data-pop style="--d:0.00s"><div class="feature bouncy"><img src="../assets/img/icon-streak.webp" srcset="../assets/img/icon-streak.webp 1x, ../assets/img/icon-streak@2x.webp 2x" width="48" height="48" alt="" loading="lazy" decoding="async"><div><h3>Keep your streak</h3><p>Play daily and watch your streak grow.</p></div></div></li><li data-pop style="--d:0.12s"><div class="feature bouncy"><img src="../assets/img/icon-leaderboard.webp" srcset="../assets/img/icon-leaderboard.webp 1x, ../assets/img/icon-leaderboard@2x.webp 2x" width="48" height="48" alt="" loading="lazy" decoding="async"><div><h3>Daily leaderboard</h3><p>A friendly ranking that resets every day.</p></div></div></li><li data-pop style="--d:0.24s"><div class="feature bouncy"><img src="../assets/img/icon-yonca.webp" srcset="../assets/img/icon-yonca.webp 1x, ../assets/img/icon-yonca@2x.webp 2x" width="48" height="48" alt="" loading="lazy" decoding="async"><div><h3>Earn clovers</h3><p>Fast, clean solves earn more clover points.</p></div></div></li></ul>
+    </div>
+    <div class="island-stage" data-island>
+      <div class="island-float">
+        <div class="island"><img src="../assets/img/island.webp" srcset="../assets/img/island.webp 1x, ../assets/img/island@2x.webp 2x" width="620" height="397" alt="" loading="lazy" decoding="async"></div>
+        <div class="isle-sheep isle-white"><span class="hop"><img src="../assets/img/sheep-love.webp" srcset="../assets/img/sheep-love.webp 1x, ../assets/img/sheep-love@2x.webp 2x" width="176" height="176" alt="" loading="lazy" decoding="async"></span></div>
+        <div class="phone phone-home" data-rise role="img" aria-label="The game’s home screen with today’s daily puzzle">
+  <div class="screen" aria-hidden="true"><div class="hp">
+    <img src="../assets/img/daily-bg.webp" srcset="../assets/img/daily-bg.webp 1x, ../assets/img/daily-bg@2x.webp 2x" width="366" height="650" alt="" class="hp-bg" loading="lazy" decoding="async">
+    <span class="hp-avatar"><img src="../assets/img/daily-avatar.webp" srcset="../assets/img/daily-avatar.webp 1x, ../assets/img/daily-avatar@2x.webp 2x" width="40" height="40" alt="" loading="lazy" decoding="async"></span>
+    <span class="hp-wool"><img src="../assets/img/icon-wool.webp" srcset="../assets/img/icon-wool.webp 1x, ../assets/img/icon-wool@2x.webp 2x" width="23" height="23" alt="" loading="lazy" decoding="async"><b>324</b><img src="../assets/img/btn-plus.webp" srcset="../assets/img/btn-plus.webp 1x, ../assets/img/btn-plus@2x.webp 2x" width="23" height="23" alt="" loading="lazy" decoding="async"></span>
+    <div class="hp-side left"><span class="hp-disc"><i class="dot"></i><img src="../assets/img/icon-streak.webp" srcset="../assets/img/icon-streak.webp 1x, ../assets/img/icon-streak@2x.webp 2x" width="32" height="32" alt="" loading="lazy" decoding="async"></span><span class="hp-label">5 days</span></div>
+    <div class="hp-side right"><span class="hp-disc"><img src="../assets/img/icon-leaderboard.webp" srcset="../assets/img/icon-leaderboard.webp 1x, ../assets/img/icon-leaderboard@2x.webp 2x" width="32" height="32" alt="" loading="lazy" decoding="async"></span><span class="hp-label">Leaderboard</span></div>
+    <img src="../assets/img/sheep-hero-black.webp" srcset="../assets/img/sheep-hero-black.webp 1x, ../assets/img/sheep-hero-black@2x.webp 2x" width="214" height="196" alt="" class="hp-hero" loading="lazy" decoding="async">
+    <div class="hp-daily"><img src="../assets/img/icon-daily.webp" srcset="../assets/img/icon-daily.webp 1x, ../assets/img/icon-daily@2x.webp 2x" width="43" height="43" alt="" loading="lazy" decoding="async"><span class="hp-daily-text"><b>Daily Puzzle</b><span>Thursday · Medium</span></span><span class="hp-daily-play">Play</span></div>
+    <div class="hp-play"><img src="../assets/img/daily-play.webp" srcset="../assets/img/daily-play.webp 1x, ../assets/img/daily-play@2x.webp 2x" width="244" height="78" alt="" loading="lazy" decoding="async"><span>Play · Level 12</span></div>
+    <div class="hp-tabs"><span class="hp-tab t-home"><img src="../assets/img/tab-home.webp" srcset="../assets/img/tab-home.webp 1x, ../assets/img/tab-home@2x.webp 2x" width="37" height="37" alt="" loading="lazy" decoding="async"><span>Home</span></span><span class="hp-tab t-map"><img src="../assets/img/tab-map.webp" srcset="../assets/img/tab-map.webp 1x, ../assets/img/tab-map@2x.webp 2x" width="37" height="37" alt="" loading="lazy" decoding="async"><span>Map</span></span><span class="hp-tab t-shop"><img src="../assets/img/tab-shop.webp" srcset="../assets/img/tab-shop.webp 1x, ../assets/img/tab-shop@2x.webp 2x" width="37" height="37" alt="" loading="lazy" decoding="async"><span>Shop</span></span></div>
+    <span class="g-homebar"></span>
+  </div></div>
+</div>
+        <div class="isle-sheep isle-black"><span class="hop"><img src="../assets/img/sheep-jump.webp" srcset="../assets/img/sheep-jump.webp 1x, ../assets/img/sheep-jump@2x.webp 2x" width="168" height="168" alt="" loading="lazy" decoding="async"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="worlds" id="worlds" aria-labelledby="worlds-title">
+  <div class="sec-head w780" data-pop>
+      <p class="eyebrow">WORLDS</p>
+      <h2 id="worlds-title">30 worlds to wander through</h2>
+      <p class="sec-sub">From Spring Meadow to Polar Lights, hundreds of handcrafted levels slowly grow from cozy 4×4 boards to tricky 8×8 brain-teasers.</p>
+    </div>
+  <div class="rail" data-rail data-pop tabindex="0" role="region" aria-label="The 30 worlds of Black Sheep">
+    <div class="rail-track">
+      <ul><li class="world even"><div class="world-card"><img src="../assets/img/worlds/papatya.webp" srcset="../assets/img/worlds/papatya.webp 1x, ../assets/img/worlds/papatya@2x.webp 2x" width="214" height="464" alt="Spring Meadow" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Spring Meadow</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/elma.webp" srcset="../assets/img/worlds/elma.webp 1x, ../assets/img/worlds/elma@2x.webp 2x" width="214" height="464" alt="Apple Orchard" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Apple Orchard</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/bal.webp" srcset="../assets/img/worlds/bal.webp 1x, ../assets/img/worlds/bal@2x.webp 2x" width="214" height="464" alt="Honey Hive" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Honey Hive</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/aycicegi.webp" srcset="../assets/img/worlds/aycicegi.webp 1x, ../assets/img/worlds/aycicegi@2x.webp 2x" width="214" height="464" alt="Sunflower Field" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Sunflower Field</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/oyuncak.webp" srcset="../assets/img/worlds/oyuncak.webp 1x, ../assets/img/worlds/oyuncak@2x.webp 2x" width="214" height="464" alt="Toy Town" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Toy Town</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/yildiz.webp" srcset="../assets/img/worlds/yildiz.webp 1x, ../assets/img/worlds/yildiz@2x.webp 2x" width="214" height="464" alt="Star Harbor" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Star Harbor</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/karli.webp" srcset="../assets/img/worlds/karli.webp 1x, ../assets/img/worlds/karli@2x.webp 2x" width="214" height="464" alt="Snowy Farm" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Snowy Farm</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/cay.webp" srcset="../assets/img/worlds/cay.webp 1x, ../assets/img/worlds/cay@2x.webp 2x" width="214" height="464" alt="Tea Terraces" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Tea Terraces</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/masal.webp" srcset="../assets/img/worlds/masal.webp 1x, ../assets/img/worlds/masal@2x.webp 2x" width="214" height="464" alt="Story Library" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Story Library</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/kutup.webp" srcset="../assets/img/worlds/kutup.webp 1x, ../assets/img/worlds/kutup@2x.webp 2x" width="214" height="464" alt="Polar Lights" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Polar Lights</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/lavanta.webp" srcset="../assets/img/worlds/lavanta.webp 1x, ../assets/img/worlds/lavanta@2x.webp 2x" width="214" height="464" alt="Lavender Valley" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Lavender Valley</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/sonbahar.webp" srcset="../assets/img/worlds/sonbahar.webp 1x, ../assets/img/worlds/sonbahar@2x.webp 2x" width="214" height="464" alt="Autumn Harvest" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Autumn Harvest</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/orman.webp" srcset="../assets/img/worlds/orman.webp 1x, ../assets/img/worlds/orman@2x.webp 2x" width="214" height="464" alt="Forest" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Forest</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/dere.webp" srcset="../assets/img/worlds/dere.webp 1x, ../assets/img/worlds/dere@2x.webp 2x" width="214" height="464" alt="Creekside" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Creekside</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/kiyi.webp" srcset="../assets/img/worlds/kiyi.webp 1x, ../assets/img/worlds/kiyi@2x.webp 2x" width="214" height="464" alt="Seaside Meadow" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Seaside Meadow</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/atesbocegi.webp" srcset="../assets/img/worlds/atesbocegi.webp 1x, ../assets/img/worlds/atesbocegi@2x.webp 2x" width="214" height="464" alt="Firefly Night" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Firefly Night</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/col.webp" srcset="../assets/img/worlds/col.webp 1x, ../assets/img/worlds/col@2x.webp 2x" width="214" height="464" alt="Desert Oasis" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Desert Oasis</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/kristal.webp" srcset="../assets/img/worlds/kristal.webp 1x, ../assets/img/worlds/kristal@2x.webp 2x" width="214" height="464" alt="Crystal Cave" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Crystal Cave</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/bulut.webp" srcset="../assets/img/worlds/bulut.webp 1x, ../assets/img/worlds/bulut@2x.webp 2x" width="214" height="464" alt="Cloud Islands" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Cloud Islands</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/bambu.webp" srcset="../assets/img/worlds/bambu.webp 1x, ../assets/img/worlds/bambu@2x.webp 2x" width="214" height="464" alt="Bamboo Garden" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Bamboo Garden</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/mercan.webp" srcset="../assets/img/worlds/mercan.webp 1x, ../assets/img/worlds/mercan@2x.webp 2x" width="214" height="464" alt="Coral Kingdom" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Coral Kingdom</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/seker.webp" srcset="../assets/img/worlds/seker.webp 1x, ../assets/img/worlds/seker@2x.webp 2x" width="214" height="464" alt="Candy Valley" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Candy Valley</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/volkan.webp" srcset="../assets/img/worlds/volkan.webp 1x, ../assets/img/worlds/volkan@2x.webp 2x" width="214" height="464" alt="Volcano Highlands" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Volcano Highlands</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/mermer.webp" srcset="../assets/img/worlds/mermer.webp 1x, ../assets/img/worlds/mermer@2x.webp 2x" width="214" height="464" alt="Marble Ruins" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Marble Ruins</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/mantar.webp" srcset="../assets/img/worlds/mantar.webp 1x, ../assets/img/worlds/mantar@2x.webp 2x" width="214" height="464" alt="Giant Mushroom Grove" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Giant Mushroom Grove</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/saat.webp" srcset="../assets/img/worlds/saat.webp 1x, ../assets/img/worlds/saat@2x.webp 2x" width="214" height="464" alt="Clockwork Valley" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Clockwork Valley</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/porselen.webp" srcset="../assets/img/worlds/porselen.webp 1x, ../assets/img/worlds/porselen@2x.webp 2x" width="214" height="464" alt="Porcelain Court" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Porcelain Court</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/dokuma.webp" srcset="../assets/img/worlds/dokuma.webp 1x, ../assets/img/worlds/dokuma@2x.webp 2x" width="214" height="464" alt="Weaver’s Land" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Weaver’s Land</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/melodi.webp" srcset="../assets/img/worlds/melodi.webp 1x, ../assets/img/worlds/melodi@2x.webp 2x" width="214" height="464" alt="Melody Garden" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Melody Garden</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/kagit.webp" srcset="../assets/img/worlds/kagit.webp 1x, ../assets/img/worlds/kagit@2x.webp 2x" width="214" height="464" alt="Paper Kingdom" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Paper Kingdom</span></div></li></ul>
+      <ul aria-hidden="true"><li class="world even"><div class="world-card"><img src="../assets/img/worlds/papatya.webp" srcset="../assets/img/worlds/papatya.webp 1x, ../assets/img/worlds/papatya@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Spring Meadow</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/elma.webp" srcset="../assets/img/worlds/elma.webp 1x, ../assets/img/worlds/elma@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Apple Orchard</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/bal.webp" srcset="../assets/img/worlds/bal.webp 1x, ../assets/img/worlds/bal@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Honey Hive</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/aycicegi.webp" srcset="../assets/img/worlds/aycicegi.webp 1x, ../assets/img/worlds/aycicegi@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Sunflower Field</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/oyuncak.webp" srcset="../assets/img/worlds/oyuncak.webp 1x, ../assets/img/worlds/oyuncak@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Toy Town</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/yildiz.webp" srcset="../assets/img/worlds/yildiz.webp 1x, ../assets/img/worlds/yildiz@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Star Harbor</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/karli.webp" srcset="../assets/img/worlds/karli.webp 1x, ../assets/img/worlds/karli@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Snowy Farm</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/cay.webp" srcset="../assets/img/worlds/cay.webp 1x, ../assets/img/worlds/cay@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Tea Terraces</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/masal.webp" srcset="../assets/img/worlds/masal.webp 1x, ../assets/img/worlds/masal@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Story Library</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/kutup.webp" srcset="../assets/img/worlds/kutup.webp 1x, ../assets/img/worlds/kutup@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Polar Lights</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/lavanta.webp" srcset="../assets/img/worlds/lavanta.webp 1x, ../assets/img/worlds/lavanta@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Lavender Valley</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/sonbahar.webp" srcset="../assets/img/worlds/sonbahar.webp 1x, ../assets/img/worlds/sonbahar@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Autumn Harvest</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/orman.webp" srcset="../assets/img/worlds/orman.webp 1x, ../assets/img/worlds/orman@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Forest</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/dere.webp" srcset="../assets/img/worlds/dere.webp 1x, ../assets/img/worlds/dere@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Creekside</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/kiyi.webp" srcset="../assets/img/worlds/kiyi.webp 1x, ../assets/img/worlds/kiyi@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Seaside Meadow</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/atesbocegi.webp" srcset="../assets/img/worlds/atesbocegi.webp 1x, ../assets/img/worlds/atesbocegi@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Firefly Night</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/col.webp" srcset="../assets/img/worlds/col.webp 1x, ../assets/img/worlds/col@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Desert Oasis</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/kristal.webp" srcset="../assets/img/worlds/kristal.webp 1x, ../assets/img/worlds/kristal@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Crystal Cave</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/bulut.webp" srcset="../assets/img/worlds/bulut.webp 1x, ../assets/img/worlds/bulut@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Cloud Islands</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/bambu.webp" srcset="../assets/img/worlds/bambu.webp 1x, ../assets/img/worlds/bambu@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Bamboo Garden</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/mercan.webp" srcset="../assets/img/worlds/mercan.webp 1x, ../assets/img/worlds/mercan@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Coral Kingdom</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/seker.webp" srcset="../assets/img/worlds/seker.webp 1x, ../assets/img/worlds/seker@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Candy Valley</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/volkan.webp" srcset="../assets/img/worlds/volkan.webp 1x, ../assets/img/worlds/volkan@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Volcano Highlands</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/mermer.webp" srcset="../assets/img/worlds/mermer.webp 1x, ../assets/img/worlds/mermer@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Marble Ruins</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/mantar.webp" srcset="../assets/img/worlds/mantar.webp 1x, ../assets/img/worlds/mantar@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Giant Mushroom Grove</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/saat.webp" srcset="../assets/img/worlds/saat.webp 1x, ../assets/img/worlds/saat@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Clockwork Valley</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/porselen.webp" srcset="../assets/img/worlds/porselen.webp 1x, ../assets/img/worlds/porselen@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Porcelain Court</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/dokuma.webp" srcset="../assets/img/worlds/dokuma.webp 1x, ../assets/img/worlds/dokuma@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Weaver’s Land</span></div></li><li class="world even"><div class="world-card"><img src="../assets/img/worlds/melodi.webp" srcset="../assets/img/worlds/melodi.webp 1x, ../assets/img/worlds/melodi@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Melody Garden</span></div></li><li class="world odd"><div class="world-card"><img src="../assets/img/worlds/kagit.webp" srcset="../assets/img/worlds/kagit.webp 1x, ../assets/img/worlds/kagit@2x.webp 2x" width="214" height="464" alt="" loading="lazy" decoding="async"><span class="world-name" aria-hidden="true">Paper Kingdom</span></div></li></ul>
+    </div>
+  </div>
+  <ul class="stats"><li data-pop style="--d:0.00s"><div class="stat bouncy"><b>30</b><span>themed worlds</span></div></li><li data-pop style="--d:0.10s"><div class="stat bouncy"><b>Hundreds</b><span><span class="wide">of handcrafted levels</span><span class="narrow">of levels</span></span></div></li><li data-pop style="--d:0.20s"><div class="stat bouncy"><b>4×4 → 8×8</b><span>boards that grow with you</span></div></li><li data-pop style="--d:0.30s"><div class="stat bouncy"><b>Daily</b><span>a new puzzle, every day</span></div></li></ul>
+</section>
+<section class="cozy" aria-labelledby="cozy-title">
+  <div class="sec-head " data-pop>
+      <p class="eyebrow">MADE TO BE COZY</p>
+      <h2 id="cozy-title">Your calm five minutes</h2>
+      <p class="sec-sub">No timers yelling at you, no pressure. Just you, a cup of tea and a field full of sheep.</p>
+    </div>
+  <ul class="cozy-cards"><li data-pop style="--d:0.00s"><article class="cozy-card tint-green bouncy">
+        <span class="cozy-sheep"><img src="../assets/img/cozy-sleepy.webp" srcset="../assets/img/cozy-sleepy.webp 1x, ../assets/img/cozy-sleepy@2x.webp 2x" width="160" height="160" alt="A sleeping white sheep" loading="lazy" decoding="async"></span>
+        <h3>Comfort Mode</h3><p>Turn off the hay bales and play mistakes-free, at your own pace.</p>
+      </article></li><li data-pop style="--d:0.12s"><article class="cozy-card tint-peach bouncy">
+        <span class="cozy-sheep"><img src="../assets/img/cozy-thinking.webp" srcset="../assets/img/cozy-thinking.webp 1x, ../assets/img/cozy-thinking@2x.webp 2x" width="160" height="160" alt="A white sheep thinking" loading="lazy" decoding="async"></span>
+        <h3>A hint when you need it</h3><p>Stuck? The shepherd points you to the next logical move.</p>
+      </article></li><li data-pop style="--d:0.24s"><article class="cozy-card tint-lilac bouncy">
+        <span class="cozy-sheep"><img src="../assets/img/cozy-tongue.webp" srcset="../assets/img/cozy-tongue.webp 1x, ../assets/img/cozy-tongue@2x.webp 2x" width="160" height="160" alt="A winking white sheep" loading="lazy" decoding="async"></span>
+        <h3>9 languages</h3><p>English, Türkçe, Español, Português, Deutsch, Français, <span lang="ja">日本語</span>, Italiano, Bahasa.</p>
+      </article></li><li data-pop style="--d:0.36s"><article class="cozy-card tint-sky bouncy">
+        <span class="cozy-sheep"><img src="../assets/img/cozy-jump.webp" srcset="../assets/img/cozy-jump.webp 1x, ../assets/img/cozy-jump@2x.webp 2x" width="160" height="160" alt="A black sheep jumping for joy" loading="lazy" decoding="async"></span>
+        <h3>No account needed</h3><p>Open the app and play. Your progress stays with you.</p>
+      </article></li></ul>
+</section>
+<section class="cta" aria-labelledby="cta-title">
+  <div class="cta-panel" data-pop>
+    <div class="cta-sky" aria-hidden="true"><img src="../assets/img/sky.webp" srcset="../assets/img/sky.webp 1x, ../assets/img/sky@2x.webp 2x" width="768" height="432" alt="" loading="lazy" decoding="async"></div>
+    <div class="qr-card bouncy"><img src="../assets/img/qr-get.svg" width="180" height="180" alt="QR code that opens blacksheeppuzzle.github.io/get" loading="lazy"><p>Scan to download</p></div>
+    <div class="cta-copy">
+      <h2 id="cta-title">Join the flock</h2>
+      <p class="when-soon"><span class="wide">Free on iPhone and iPad. Android is on its way. Scan the code and we’ll send you to the right store.</span><span class="narrow">Free on iPhone and iPad. Android is on its way.</span></p>
+      <p class="when-live"><span class="wide">Free on iPhone, iPad and Android. Scan the code and we’ll send you to the right store.</span><span class="narrow">Free on iPhone, iPad and Android.</span></p>
+      <div class="stores"><a class="store store-apple bouncy " data-store="apple" href="https://apps.apple.com/app/id6834761175" aria-label="Download on the App Store"><img src="../assets/img/mark-apple.svg" width="30" height="30" alt=""><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a><a class="store store-play bouncy " data-store="play" role="link" aria-disabled="true" tabindex="0" aria-label="Google Play, coming soon" data-live-label="Get it on Google Play"><img src="../assets/img/mark-google-play.svg" width="30" height="30" alt=""><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span><span class="soon">SOON</span></a></div>
+    </div>
+    <div class="cta-sheep" role="img" aria-label="Two sheep peeking up">
+      <span class="peeker peeker-black"><img src="../assets/img/sheep-hero-black.webp" srcset="../assets/img/sheep-hero-black.webp 1x, ../assets/img/sheep-hero-black@2x.webp 2x" width="214" height="196" alt="" loading="lazy" decoding="async"></span>
+      <span class="peeker peeker-white"><img src="../assets/img/sheep-hero-white.webp" srcset="../assets/img/sheep-hero-white.webp 1x, ../assets/img/sheep-hero-white@2x.webp 2x" width="220" height="201" alt="" loading="lazy" decoding="async"></span>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="../assets/img/logo-en.webp" srcset="../assets/img/logo-en.webp 1x, ../assets/img/logo-en@2x.webp 2x" width="170" height="109" alt="Black Sheep" loading="lazy" decoding="async">
+        <p>A cozy logic puzzle with cute sheep.<br>Made with love in Türkiye.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col"><h2>GAME</h2><ul><li><a class="bouncy" href="#how">How to play</a></li><li><a class="bouncy" href="#daily">Daily puzzle</a></li><li><a class="bouncy" href="#worlds">Worlds</a></li><li><a class="bouncy" href="../get/" data-download>Download</a></li></ul></div>
+        <div class="foot-col"><h2>HELP</h2><ul><li><a class="bouncy" href="../en/support.html">Support &amp; FAQ</a></li><li><a class="bouncy" href="mailto:blacksheeppuzzle@gmail.com">blacksheeppuzzle@gmail.com</a></li></ul></div>
+        <div class="foot-col"><h2>LEGAL</h2><ul><li><a class="bouncy" href="../en/privacy.html">Privacy Policy</a></li><li><a class="bouncy" href="../en/terms.html">Terms of Use</a></li><li><a class="bouncy" href="../en/kvkk.html">KVKK Notice</a></li><li><a class="bouncy" href="../en/privacy-request.html">Privacy Request</a></li></ul></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Melissa Yımer · Black Sheep: Logic Puzzle</p>
+      <div class="foot-lang bouncy"><svg class="globe" viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></svg> <a href="../en/" lang="en" hreflang="en" data-lang aria-current="true">English</a> <span aria-hidden="true">·</span> <a href="../tr/" lang="tr" hreflang="tr" data-lang>Türkçe</a></div>
+    </div>
+  </div>
+</footer>
+<dialog class="sheet" id="menu" aria-label="Menu">
+  <div class="sheet-body">
+    <button class="sheet-close bouncy" type="button" data-close aria-label="Close"><img src="../assets/img/btn-close.webp" srcset="../assets/img/btn-close@2x.webp 2x" width="48" height="48" alt="" loading="lazy"></button>
+    <ul><li><a class="bouncy" href="#how" data-menu-link>How to play</a></li><li><a class="bouncy" href="#daily" data-menu-link>Daily puzzle</a></li><li><a class="bouncy" href="#worlds" data-menu-link>Worlds</a></li><li><a class="bouncy" href="../en/support.html" data-menu-link>Support</a></li></ul>
+    <div class="lang-pill bouncy" role="group" aria-label="Language"><a href="../en/" lang="en" hreflang="en" aria-label="English" data-lang aria-current="true">EN</a><span aria-hidden="true">·</span><a href="../tr/" lang="tr" hreflang="tr" aria-label="Türkçe" data-lang>TR</a></div>
+    <a class="pill-orange bouncy" href="../get/" data-download>Download</a>
+  </div>
+</dialog>
+<dialog class="modal" id="download" aria-labelledby="download-title">
+  <div class="modal-card">
+    <img src="../assets/img/sheep-hero-white.webp" srcset="../assets/img/sheep-hero-white.webp 1x, ../assets/img/sheep-hero-white@2x.webp 2x" width="150" height="137" alt="A happy white sheep" class="modal-sheep" loading="lazy" decoding="async">
+    <button class="modal-close bouncy" type="button" data-close aria-label="Close"><img src="../assets/img/btn-close.webp" srcset="../assets/img/btn-close.webp 1x, ../assets/img/btn-close@2x.webp 2x" width="56" height="56" alt="" loading="lazy" decoding="async"></button>
+    <h2 id="download-title" tabindex="-1">Get Black Sheep</h2>
+    <p class="modal-sub">Scan with your phone camera and we’ll open the right store for your device.</p>
+    <div class="qr-box"><img src="../assets/img/qr-get.svg" width="220" height="220" alt="QR code that opens blacksheeppuzzle.github.io/get" loading="lazy"></div>
+    <p class="modal-or"><span>or tap a store</span></p>
+    <div class="stores stores-modal"><a class="store store-apple bouncy " data-store="apple" href="https://apps.apple.com/app/id6834761175" aria-label="Download on the App Store"><img src="../assets/img/mark-apple.svg" width="30" height="30" alt=""><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a><a class="store store-play bouncy " data-store="play" role="link" aria-disabled="true" tabindex="0" aria-label="Google Play, coming soon" data-live-label="Get it on Google Play"><img src="../assets/img/mark-google-play.svg" width="30" height="30" alt=""><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span><span class="soon">SOON</span></a></div>
+  </div>
+</dialog>
+<script src="../assets/js/config.js?v=0f8e35a2" defer></script>
+<script src="../assets/js/main.js?v=4ed57b1f" defer></script>
+<script src="../assets/js/game.js?v=4e0a6ba0" defer></script>
+</body>
+</html>
