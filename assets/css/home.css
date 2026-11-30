@@ -286,6 +286,19 @@
   .island-stage { --iu: .9px; }
 }
 
+/* ---------- Sound switch: the game's round button, bottom right; on small screens also in the nav ---------- */
+.sound-btn { flex: none; width: 56px; height: 56px; border-radius: 99px; }
+.sound-btn img { width: 100%; height: 100%; }
+.sound-btn[aria-pressed="true"] .s-off, .sound-btn[aria-pressed="false"] .s-on { display: none; }
+html:not(.js) .sound-btn { display: none; }
+.sound-fab { position: fixed; z-index: 40; right: calc(18px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); filter: drop-shadow(0 6px 8px rgba(51, 26, 5, .3)); }
+.sound-nav { display: none; }
+@media (max-width: 920px) {
+  .sound-btn { width: 48px; height: 48px; }
+  .sound-nav { display: block; }
+  .sound-fab { right: calc(12px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
+
 /* ---------- Phones (Figma 390) ---------- */
 @media (max-width: 700px) {
   .narrow { display: block !important; }

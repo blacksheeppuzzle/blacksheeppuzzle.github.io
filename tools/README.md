@@ -17,6 +17,8 @@ Do not edit the generated HTML by hand.
 | Page markup | `tools/build.py` |
 | Styles (inlined into each page by the build) | `assets/css/` |
 | Scripts | `assets/js/` |
+| Sound: when and how loud (`audio.js`, triggers in `game.js`); landing pages only | `assets/js/` |
+| Sound files (from kara-koyun `assets/audio/`): AAC `.m4a` + Vorbis `.ogg`, music 96 kbps, effects 64 kbps mono | `assets/audio/` |
 | The playable level (campaign level 1; `eq` and `x` signs are supported) | `assets/data/level-1.json` |
 
 ## Android launch

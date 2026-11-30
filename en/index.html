@@ -444,6 +444,17 @@ html { scroll-behavior: auto; }
 .daily-copy { max-width: 620px; width: 100%; }
 .island-stage { --iu: .9px; }
 }
+.sound-btn { flex: none; width: 56px; height: 56px; border-radius: 99px; }
+.sound-btn img { width: 100%; height: 100%; }
+.sound-btn[aria-pressed="true"] .s-off, .sound-btn[aria-pressed="false"] .s-on { display: none; }
+html:not(.js) .sound-btn { display: none; }
+.sound-fab { position: fixed; z-index: 40; right: calc(18px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); filter: drop-shadow(0 6px 8px rgba(51, 26, 5, .3)); }
+.sound-nav { display: none; }
+@media (max-width: 920px) {
+.sound-btn { width: 48px; height: 48px; }
+.sound-nav { display: block; }
+.sound-fab { right: calc(12px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); }
+}
 @media (max-width: 700px) {
 .narrow { display: block !important; }
 span.narrow { display: inline !important; }
@@ -685,6 +696,7 @@ button.game-btn:active { scale: .95; translate: 0 0; transition-duration: .09s; 
     
     <div class="lang-pill bouncy" role="group" aria-label="Language"><a href="../en/" lang="en" hreflang="en" aria-label="English" data-lang aria-current="true">EN</a><span aria-hidden="true">·</span><a href="../tr/" lang="tr" hreflang="tr" aria-label="Türkçe" data-lang>TR</a></div>
     <a class="pill-orange nav-download bouncy" href="../get/" data-download>Download</a>
+    <button class="sound-btn sound-nav bouncy" type="button" data-sound-toggle aria-pressed="true" aria-label="Sound"><img src="../assets/img/btn-sound-on.webp" srcset="../assets/img/btn-sound-on.webp 1x, ../assets/img/btn-sound-on@2x.webp 2x" width="56" height="56" alt="" class="s-on" decoding="async"><img src="../assets/img/btn-sound-off.webp" srcset="../assets/img/btn-sound-off.webp 1x, ../assets/img/btn-sound-off@2x.webp 2x" width="56" height="56" alt="" class="s-off" decoding="async"></button>
     <button class="menu-btn bouncy" type="button" data-menu-open aria-haspopup="dialog" aria-label="Menu">☰</button>
   </div>
 </nav>
@@ -906,8 +918,10 @@ button.game-btn:active { scale: .95; translate: 0 0; transition-duration: .09s; 
     <div class="stores stores-modal"><a class="store store-apple bouncy " data-store="apple" href="https://apps.apple.com/app/id6834761175" aria-label="Download on the App Store"><img src="../assets/img/mark-apple.svg" width="30" height="30" alt=""><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a><a class="store store-play bouncy " data-store="play" role="link" aria-disabled="true" tabindex="0" aria-label="Google Play, coming soon" data-live-label="Get it on Google Play"><img src="../assets/img/mark-google-play.svg" width="30" height="30" alt=""><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span><span class="soon">SOON</span></a></div>
   </div>
 </dialog>
+<button class="sound-btn sound-fab bouncy" type="button" data-sound-toggle aria-pressed="true" aria-label="Sound"><img src="../assets/img/btn-sound-on.webp" srcset="../assets/img/btn-sound-on.webp 1x, ../assets/img/btn-sound-on@2x.webp 2x" width="56" height="56" alt="" class="s-on" decoding="async"><img src="../assets/img/btn-sound-off.webp" srcset="../assets/img/btn-sound-off.webp 1x, ../assets/img/btn-sound-off@2x.webp 2x" width="56" height="56" alt="" class="s-off" decoding="async"></button>
 <script src="../assets/js/config.js?v=0f8e35a2" defer></script>
 <script src="../assets/js/main.js?v=4ed57b1f" defer></script>
-<script src="../assets/js/game.js?v=4e0a6ba0" defer></script>
+<script src="../assets/js/audio.js?v=4182e0c0" defer></script>
+<script src="../assets/js/game.js?v=dbed87bc" defer></script>
 </body>
 </html>

@@ -11,6 +11,9 @@
   var level = data.level, text = data.text, assets = data.assets;
   var N = level.rows, COUNT = N * level.cols;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // audio.js stays silent by itself while sound is off; the game also runs if that file did not load.
+  var quiet = function () {};
+  var sound = window.BS_SOUND || { play: quiet, lineComplete: quiet, win: quiet, stopWin: quiet };
 
   // AppMotion, in milliseconds.
   var DOUBLE_TAP = 220;   // a rule-breaking sheep waits this long, so passing through white costs nothing
@@ -182,7 +185,10 @@
       if (broken && (!sign.classList.contains('error') || mine.length)) window.BS.replay(sign, 'shake', 320);
       sign.classList.toggle('error', broken);
     });
-    if (mine.length) mistakes++;
+    if (mine.length) {
+      mistakes++;
+      sound.play('violation_bonk');
+    }
 
     if (!found.length) { if (lastMessage) say(''); lastMessage = ''; return; }
     var order = ['no_fighting', 'sibling', 'sulking', 'balance'];
@@ -197,6 +203,7 @@
 
   /* A row or column that is now full and right hops in a wave. */
   function wave(i) {
+    var completed = false;
     lines.forEach(function (line) {
       if (line.at.indexOf(i) === -1) return;
       var key = line.at.join();
@@ -204,8 +211,11 @@
       if (!right) { celebrated.delete(key); return; }
       if (celebrated.has(key)) return;
       celebrated.add(key);
+      completed = true;
       line.at.forEach(function (j, order) { hop(j, order * STAGGER); });
     });
+    // One chime, even when a row and a column are finished by the same sheep.
+    if (completed) sound.lineComplete();
   }
 
   function hop(i, delay) {
@@ -223,13 +233,14 @@
   /* ---- Moves ---- */
   function tap(i) {
     if (status !== 'playing') return;
-    if (given[i] || locked.has(i)) { window.BS.replay(cells[i], 'shake', 320); return; }
+    if (given[i] || locked.has(i)) { sound.play('sheep_nope'); window.BS.replay(cells[i], 'shake', 320); return; }
     // A sheep still waiting elsewhere is judged now.
     if (pending !== null && pending !== i) settle(pending);
     clearTimeout(timer);
     board[i] = board[i] === null ? 'W' : (board[i] === 'W' ? 'B' : null);
     shown.delete(i);
     if (board[i] === null) {
+      sound.play('sheep_remove');
       pending = null;
       draw(i, false);
       check();
@@ -237,6 +248,10 @@
       return;
     }
     pending = i;
+    // As in the app, a sheep that breaks a rule gets the bonk (when it is judged, in check) instead of its own sound.
+    if (!violations(board).some(function (v) { return v.cells.indexOf(i) > -1; })) {
+      sound.play('sheep_place_' + colorName(board[i]));
+    }
     draw(i, true);
     check();
     if (isSolved()) { pending = null; check(); win(); return; }
@@ -264,6 +279,7 @@
     }
     if (target === undefined) return;
     board[target] = level.sol[target];
+    sound.play('hint_reveal');
     locked.add(target);
     hints++;
     shown.delete(target);
@@ -368,6 +384,7 @@
       $('[data-hints]').textContent = text.win_hints.replace('{n}', hints);
       winLayer.hidden = false;
       confetti();
+      sound.win();
       $('#win-title').focus({ preventScroll: true });
     }, reduce.matches ? 200 : WIN_DELAY);
   }
@@ -375,11 +392,14 @@
   function openRules() {
     if (pending !== null) settle(pending);
     rulesLayer.hidden = false;
+    sound.play('popup_open');
     playArea.inert = true;
     $('.g-rules .game-btn').focus({ preventScroll: true });
   }
 
   function closeRules() {
+    if (rulesLayer.classList.contains('leaving')) return;
+    sound.play('popup_close');
     hideLayer(rulesLayer, function () {
       playArea.inert = false;
       $('[data-action="rules"]').focus({ preventScroll: true });
@@ -388,6 +408,8 @@
 
   /* ---- Events ---- */
   root.addEventListener('click', function (e) {
+    // Every button of the game taps, as in the app; the sheep cells have their own sounds.
+    if (e.target.closest('button:not(.cell), a[href]')) sound.play('ui_tap');
     var cell = e.target.closest('.cell');
     if (cell) {
       var i = Number(cell.dataset.r) * N + Number(cell.dataset.c);
@@ -406,6 +428,7 @@
     }
     if (e.target.closest('[data-rules-close]')) { closeRules(); return; }
     if (e.target.closest('[data-again]')) {
+      sound.stopWin();
       hideLayer(winLayer, function () { reset(); status = 'playing'; playArea.inert = false; focusCell(given.indexOf(null)); });
     }
   });

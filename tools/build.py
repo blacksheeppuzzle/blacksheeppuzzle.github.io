@@ -126,7 +126,14 @@ def lang_pill(t, hrefs):
             f'{parts[0]}<span aria-hidden="true">·</span>{parts[1]}</div>')
 
 
-def nav(base, t, hrefs, legal=False):
+def sound_button(base, t, cls):
+    """The game's round sound switch; audio.js sets aria-pressed (on = true) and CSS picks the picture."""
+    pictures = ''.join(img(base, f'btn-sound-{state}', 56, 56, '', f's-{state}', lazy=False) for state in ('on', 'off'))
+    return (f'<button class="sound-btn {cls} bouncy" type="button" data-sound-toggle aria-pressed="true" '
+            f'aria-label="{esc(t["nav_sound"])}">{pictures}</button>')
+
+
+def nav(base, t, hrefs, legal=False, sound=False):
     home = f'{base}{t["lang"]}/'
     anchor = '' if not legal else home
     links = [(f'{anchor}#how', t['nav_how']), (f'{anchor}#daily', t['nav_daily']),
@@ -135,13 +142,14 @@ def nav(base, t, hrefs, legal=False):
     logo = img(base, f'logo-{t["lang"]}', 128, 82, t['logo_alt'], lazy=False)
     middle = '' if legal else f'<ul class="nav-links">{items}</ul>'
     back = f'<a class="back bouncy" href="{home}">{t["nav_back"]}</a>' if legal else ''
+    switch = f'\n    {sound_button(base, t, "sound-nav")}' if sound else ''
     return f'''<nav class="nav{' nav-legal' if legal else ''}" aria-label="{esc(t['nav_main'])}">
   <a class="logo bouncy" href="{home}">{logo}</a>
   {middle}
   <div class="nav-actions">
     {back}
     {lang_pill(t, hrefs)}
-    <a class="pill-orange nav-download bouncy" href="{base}get/" data-download>{t['nav_download']}</a>
+    <a class="pill-orange nav-download bouncy" href="{base}get/" data-download>{t['nav_download']}</a>{switch}
     <button class="menu-btn bouncy" type="button" data-menu-open aria-haspopup="dialog" aria-label="{esc(t['nav_menu'])}">☰</button>
   </div>
 </nav>'''
@@ -259,7 +267,7 @@ def hero(base, t, hrefs):
   </picture></div>
   <div class="clouds" aria-hidden="true">{clouds}</div>
   <div class="balloon" aria-hidden="true">{img(base, 'balloon', 120, 145)}</div>
-  {nav(base, t, hrefs)}
+  {nav(base, t, hrefs, sound=True)}
   <div class="hero-copy" id="main">
     <p class="chip"><img src="{s}icon-puzzle.svg" width="16" height="16" alt="">{t['hero_chip']}</p>
     <h1>{lines(t['hero_title'], 'wide')}{lines(t['hero_title_m'], 'narrow')}</h1>
@@ -583,7 +591,8 @@ def home_page(lang):
         footer(base, t, hrefs, on_home=True),
         menu_sheet(base, t, hrefs),
         modal(base, t),
-        scripts(base, 'config.js', 'main.js', 'game.js'),
+        sound_button(base, t, 'sound-fab'),
+        scripts(base, 'config.js', 'main.js', 'audio.js', 'game.js'),
         '</body>\n</html>\n',
     ])
 
