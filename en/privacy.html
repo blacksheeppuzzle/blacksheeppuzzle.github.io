@@ -317,7 +317,7 @@ html { scroll-behavior: auto; }
       <p class="eyebrow">LEGAL</p>
       <h1>Privacy Policy</h1>
       <p class="lead">What Black Sheep collects, why, who receives it, and the choices you have. The game has no accounts, so it collects very little.</p>
-      <p class="updated">Last updated: November 18, 2026</p>
+      <p class="updated">Last updated: December 10, 2026</p>
     </div>
     <div class="mascot" aria-hidden="true"><img src="../assets/img/sheep-thinking.webp" srcset="../assets/img/sheep-thinking.webp 1x, ../assets/img/sheep-thinking@2x.webp 2x" width="200" height="200" alt="" decoding="async"></div>
   </div>
@@ -335,7 +335,7 @@ html { scroll-behavior: auto; }
 
 <p>The Game has no accounts or login screens. It does not ask for your email address, phone number, real name or date of birth, so it collects very little. Everything we collect is listed below.</p>
 
-<p>Last updated: November 18, 2026.</p>
+<p>Last updated: December 10, 2026.</p>
 
 <h2 id="s2">2. Who we are</h2>
 
@@ -357,7 +357,7 @@ html { scroll-behavior: auto; }
 <tr><td>Anonymous user ID (random UUID)</td><td>Created automatically on first launch; no login</td><td>Supabase</td></tr>
 <tr><td>Profile: nickname, preset avatar number (1–39), random technical ID (shown to you as a Support Code in Settings &gt; Support &amp; FAQ, never shown to other players), created/updated times, time a profile was hidden by moderation</td><td>When you set up your profile</td><td>Supabase</td></tr>
 <tr><td>Game results: level, time, mistakes, hints used, streak, Yonca points, daily-winner records</td><td>When you finish a level or daily puzzle</td><td>Supabase</td></tr>
-<tr><td>Reports and blocks (who reported or blocked whom, displayed name, reason, date)</td><td>When you report or block a player</td><td>Supabase</td></tr>
+<tr><td>Reports and blocks (who reported or blocked whom, or which Friends Race group name, displayed name, reason, date)</td><td>When you report or block a player, or report a group name</td><td>Supabase</td></tr>
 <tr><td>Random notification topic key</td><td>Only if you turn on reminders</td><td>Supabase (private table)</td></tr>
 <tr><td>Record of the weekly wool grant for Shepherd's Club</td><td>While you are subscribed</td><td>Supabase</td></tr>
 <tr><td>Purchase and subscription information: product, date, subscription status</td><td>When you buy something</td><td>RevenueCat, the App Store (iOS) or Google Play (Android)</td></tr>
@@ -365,14 +365,18 @@ html { scroll-behavior: auto; }
 <tr><td>Crash reports</td><td>Only with your permission</td><td>Google Firebase Crashlytics</td></tr>
 <tr><td>Firebase app instance and installation ID</td><td>Only if you allow analytics or crash reports</td><td>Google Firebase</td></tr>
 <tr><td>Advertising identifier (IDFA on iOS, advertising ID on Android)</td><td>Only if you turn on Personalized Ads (and, on iOS, tap Allow in the tracking prompt)</td><td>Google AdMob</td></tr>
-<tr><td>Notification token (FCM token)</td><td>Only if you turn on reminders</td><td>Google FCM (via Apple APNs on iOS); not stored on our servers</td></tr>
-<tr><td>Progress, settings and consent choices</td><td>As you play</td><td>Your device only</td></tr>
+<tr><td>Notification token (FCM token), with the phone's platform and the app's language</td><td>Only if you turn on notifications</td><td>Our server (Supabase), and Google FCM (via Apple APNs on iOS)</td></tr>
+<tr><td>Device identifier, kept on our server only in scrambled (hashed) form</td><td>When the game connects to our server</td><td>Supabase</td></tr>
+<tr><td>A copy of your saved game: finished levels, wool, hints, streak, badges and settings</td><td>As you play</td><td>Supabase</td></tr>
+<tr><td>Friends Race: group name and invite code, the groups you are in, your results and times</td><td>If you create or join a group</td><td>Supabase</td></tr>
+<tr><td>Progress and settings</td><td>As you play</td><td>Your device (and the copy on our server, above)</td></tr>
+<tr><td>Consent choices</td><td>When you choose</td><td>Your device only</td></tr>
 <tr><td>IP address and connection data</td><td>Every internet request, as a technical matter</td><td>Supabase, RevenueCat and Google system logs</td></tr>
 </table></div>
 
 <p>Our app does not separately record or send your IP address or country. As with any internet-connected app, your IP address reaches these servers, and Google may derive an approximate location (country or region) from it for ads and consent forms.</p>
 
-<p><strong>What we do not collect:</strong> email address, phone number, real name, date of birth, precise location, contacts, photos, microphone, camera, or your device ID (IDFV or Android ID). Our server tables do not store your country or IP address.</p>
+<p><strong>What we do not collect:</strong> email address, phone number, real name, date of birth, precise location, contacts, photos, microphone or camera. Your device's IDFV or Android ID is never sent to us as it is: so that your progress comes back after a reinstall, we store only a scrambled (hashed) identifier, made on iOS from a random number the app keeps in the Keychain and on Android from the Android ID. Our server tables do not store your country or IP address.</p>
 
 <h2 id="s4">4. How we use information</h2>
 
@@ -380,11 +384,13 @@ html { scroll-behavior: auto; }
 
 <ul>
   <li>Run the Game, save your progress, show the daily leaderboard, and display your nickname and avatar to other players.</li>
+  <li>Bring your progress back after you reinstall the Game, without a login.</li>
+  <li>Run Friends Race: the groups, rounds and results you share with friends.</li>
   <li>Verify purchases and subscriptions, and grant the weekly wool included in Shepherd's Club.</li>
   <li>Review reports, prevent cheating and abuse, and keep the service secure.</li>
   <li>Understand crashes and improve levels, only if you allow analytics and crash reports.</li>
   <li>Show ads, and show personalized ads only if you opt in.</li>
-  <li>Send the daily reminder and daily-winner notifications, only if you opt in.</li>
+  <li>Send the daily reminder, daily-winner and Friends Race notifications, only if you opt in.</li>
   <li>Comply with law, respond to your requests, and protect our legal rights.</li>
 </ul>
 
@@ -394,13 +400,13 @@ html { scroll-behavior: auto; }
 
 <div class="table-wrap multi" tabindex="0"><table>
 <tr><th>Provider</th><th>Purpose</th><th>Where processed</th></tr>
-<tr><td>Supabase</td><td>Servers, anonymous ID, profiles, scores, reports and blocks</td><td>Stockholm, Sweden (EU)</td></tr>
+<tr><td>Supabase</td><td>Servers, anonymous ID, profiles, scores, reports and blocks, saved-game copy, hashed device identifier, Friends Race, notification token</td><td>Stockholm, Sweden (EU)</td></tr>
 <tr><td>RevenueCat</td><td>Purchase and subscription management</td><td>United States</td></tr>
 <tr><td>Google (Firebase Analytics, Crashlytics, Cloud Messaging; AdMob; consent form)</td><td>Analytics, crash reports, notifications, ads, consent</td><td>Google servers in the United States and other countries</td></tr>
 <tr><td>Apple (iOS: App Store, APNs, tracking permission) and Google Play (Android)</td><td>Payments, subscription billing, notification delivery</td><td>Apple and Google servers</td></tr>
 </table></div>
 
-<p>We do not sell your personal information for money and we do not give it to data brokers. Other players see your nickname, avatar and Yonca points on the leaderboard. Players you block are hidden from the leaderboards for you, and you can unblock them in Settings &gt; Blocked players. We may disclose information if law requires it, to protect rights and safety, or in a business transfer, in each case only as far as necessary.</p>
+<p>We do not sell your personal information for money and we do not give it to data brokers. Other players see your nickname, avatar and Yonca points on the leaderboard. Members of your Friends Race group see your nickname and avatar, and your result and time once they have finished the round or it has ended. Players you block are hidden from the leaderboards for you, and you can unblock them in Settings &gt; Blocked players. We may disclose information if law requires it, to protect rights and safety, or in a business transfer, in each case only as far as necessary.</p>
 
 <p>If you turn on Personalized Ads and allow tracking, your advertising ID is shared with Google AdMob. Some state laws call this "sharing" or "targeted advertising"; see Section 10.</p>
 
@@ -412,7 +418,7 @@ html { scroll-behavior: auto; }
   <li><strong>Analytics and crash reports:</strong> Off until you agree. They run only if you give consent. You can change your choice at any time in Settings &gt; Privacy &amp; KVKK.</li>
   <li><strong>Personalized ads:</strong> When off, all ads are non-personalized. When you turn it on, iOS asks for tracking permission; if you decline, your advertising ID is not used. You can change this choice in Settings &gt; Privacy &amp; KVKK, in iOS Settings &gt; Privacy &amp; Security &gt; Tracking, or, on Android, in your device's ad settings.</li>
   <li><strong>EEA, UK and Switzerland:</strong> Google's consent form is shown, and you manage ad choices there. You can reopen it any time in Settings &gt; Ad privacy options.</li>
-  <li><strong>Notifications:</strong> Sent only if you tap "Remind me" (or turn on Settings &gt; Notifications) and allow notifications on your device. You can turn them off in Settings &gt; Notifications or in your phone's settings at any time.</li>
+  <li><strong>Notifications:</strong> Sent only if you tap "Remind me" (or turn on Settings &gt; Notifications) and allow notifications on your device. You can turn them off in Settings &gt; Notifications or in your phone's settings at any time. While they are on, our server keeps your notification token so that Friends Race can tell you when a friend has finished or the results are ready; switching them off in Settings &gt; Notifications removes it.</li>
   <li><strong>Delete your data:</strong> Settings &gt; Delete My Data (see Section 11).</li>
 </ul>
 
@@ -422,6 +428,8 @@ html { scroll-behavior: auto; }
 <tr><th>Information</th><th>How long we keep it</th></tr>
 <tr><td>Profile, game results, daily wins, reports and blocks</td><td>Until you delete it (Settings &gt; Delete My Data, or by email request). We do not delete data automatically.</td></tr>
 <tr><td>Notification topic key</td><td>Until you turn off reminders or your data is deleted</td></tr>
+<tr><td>Notification token</td><td>Until you turn off notifications or your data is deleted</td></tr>
+<tr><td>Hashed device identifier, saved-game copy, Friends Race memberships and results</td><td>Until your data is deleted. A group you were in stays for its other members</td></tr>
 <tr><td>Firebase Analytics</td><td>2 months (deleted automatically by Google)</td></tr>
 <tr><td>Firebase Crashlytics</td><td>90 days (deleted automatically by Google)</td></tr>
 <tr><td>Purchase and subscription records (RevenueCat, App Store, Google Play)</td><td>As long as needed to restore purchases and meet legal obligations</td></tr>
@@ -445,9 +453,9 @@ html { scroll-behavior: auto; }
 
 <div class="table-wrap multi" tabindex="0"><table>
 <tr><th>Category</th><th>Examples</th><th>Source</th><th>Purpose</th><th>Disclosed to</th></tr>
-<tr><td>Identifiers</td><td>Anonymous user ID, nickname, random technical ID (Support Code), advertising ID (only if you opt in), Firebase IDs (only if you allow analytics)</td><td>You, your device</td><td>Run the Game, leaderboard, analytics, ads</td><td>Supabase, RevenueCat, Google</td></tr>
+<tr><td>Identifiers</td><td>Anonymous user ID, nickname, random technical ID (Support Code), hashed device identifier, notification token, advertising ID (only if you opt in), Firebase IDs (only if you allow analytics)</td><td>You, your device</td><td>Run the Game, leaderboard, analytics, ads</td><td>Supabase, RevenueCat, Google</td></tr>
 <tr><td>Commercial information</td><td>Purchase and subscription history</td><td>You, Apple, Google Play, RevenueCat</td><td>Verify and restore purchases</td><td>RevenueCat, App Store, Google Play</td></tr>
-<tr><td>Internet or app activity</td><td>Game results, analytics events, crash logs</td><td>You, your device</td><td>Run the Game, improve it</td><td>Supabase, Google</td></tr>
+<tr><td>Internet or app activity</td><td>Game results, saved-game copy, Friends Race results, analytics events, crash logs</td><td>You, your device</td><td>Run the Game, improve it</td><td>Supabase, Google</td></tr>
 <tr><td>Approximate location</td><td>Country or region derived by Google from your IP address</td><td>Google</td><td>Ads, consent forms</td><td>Google</td></tr>
 </table></div>
 
@@ -459,7 +467,7 @@ html { scroll-behavior: auto; }
 
 <h2 id="s11">11. How to exercise your rights</h2>
 
-<p><strong>Delete in the app.</strong> Settings &gt; Delete My Data permanently deletes your anonymous account and all linked data on our servers (profile, scores, reports, blocks, daily wins), plus the save data and consent choices on your device. It does not delete purchase records held by Apple or Google Play and by RevenueCat, which are needed to restore purchases and meet legal duties. Firebase data expires on Google's schedule (analytics 2 months, crash reports 90 days). The deletion cannot be undone, removes unspent wool and hints, and does not cancel a subscription; cancel it in your store's subscription settings (iOS: Settings &gt; Apple Account &gt; Subscriptions; Android: Google Play &gt; Profile &gt; Payments &amp; subscriptions &gt; Subscriptions).</p>
+<p><strong>Delete in the app.</strong> Settings &gt; Delete My Data permanently deletes your anonymous account and all linked data on our servers (profile, scores, reports, blocks, daily wins, the saved-game copy, the hashed device identifier, the notification token, and your Friends Race memberships and results), plus the save data and consent choices on your device. It does not delete purchase records held by Apple or Google Play and by RevenueCat, which are needed to restore purchases and meet legal duties. Firebase data expires on Google's schedule (analytics 2 months, crash reports 90 days). The deletion cannot be undone, removes unspent wool and hints, and does not cancel a subscription; cancel it in your store's subscription settings (iOS: Settings &gt; Apple Account &gt; Subscriptions; Android: Google Play &gt; Profile &gt; Payments &amp; subscriptions &gt; Subscriptions).</p>
 
 <p><strong>Other requests.</strong> Email <a href="mailto:blacksheeppuzzle@gmail.com">blacksheeppuzzle@gmail.com</a> with the subject "Privacy Request" and say which right you want to use. Because there are no accounts, include your nickname and the Support Code shown in Settings &gt; Support &amp; FAQ so we can find your record. We may ask for more details to verify it is you; if we cannot verify, we may not be able to act on the request.</p>
 
@@ -497,7 +505,7 @@ html { scroll-behavior: auto; }
 <p>Policy web address: <a href="https://blacksheeppuzzle.github.io/en/privacy.html">https://blacksheeppuzzle.github.io/en/privacy.html</a></p>
 
       
-      <p class="page-meta">Last updated: November 18, 2026 · Contact: <a href="mailto:blacksheeppuzzle@gmail.com">blacksheeppuzzle@gmail.com</a></p>
+      <p class="page-meta">Last updated: December 10, 2026 · Contact: <a href="mailto:blacksheeppuzzle@gmail.com">blacksheeppuzzle@gmail.com</a></p>
       </article>
   </div>
 </main>
