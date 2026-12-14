@@ -6,7 +6,7 @@ EN = {
     'locale': 'en_US',
     'brand': 'Black Sheep',
     'home_title': 'Black Sheep: Logic Puzzle, a cozy game with sheep',
-    'home_desc': 'Fill the board with black and white sheep, follow three simple rules, and solve hundreds of handcrafted levels. Free to play on iPhone and iPad.',
+    'home_desc': 'Fill the board with black and white sheep, follow three simple rules, and solve lots of levels across many worlds. Free to play on iPhone and iPad.',
     'logo_alt': 'Black Sheep',
     'skip': 'Skip to content',
 
@@ -25,7 +25,7 @@ EN = {
     'hero_chip': 'A cozy logic puzzle',
     'hero_title': ['Every flock needs', 'a black sheep.'],
     'hero_title_m': ['Every flock', 'needs a', 'black sheep.'],
-    'hero_sub': 'Fill the board with black and white sheep, follow three simple rules, and solve hundreds of handcrafted levels.',
+    'hero_sub': 'Fill the board with black and white sheep, follow three simple rules, and solve lots of levels across many worlds.',
     'hero_note': 'Free to play · No account needed · 9 languages',
     'hero_scene': 'Sheep peeking out from the bushes',
     'peek_1': 'Say hello to the winking black sheep',
@@ -43,7 +43,7 @@ EN = {
 
     'how_eyebrow': 'HOW TO PLAY',
     'how_title': 'Three rules. Endless “aha!”',
-    'how_sub': 'Easy to learn in a minute, satisfying for hundreds of levels. Every puzzle has exactly one solution. No guessing, just logic.',
+    'how_sub': 'Easy to learn in a minute, satisfying for level after level. Every puzzle has exactly one solution. No guessing, just logic.',
     'rules': [
         ('Balance the flock', 'Every row and column holds the same number of black and white sheep.',
          'Allowed: white, black, white, black'),
@@ -73,9 +73,9 @@ EN = {
     'phone_tabs': ['Home', 'Map', 'Shop'],
 
     'worlds_eyebrow': 'WORLDS',
-    'worlds_title': '30 worlds to wander through',
-    'worlds_sub': 'From Spring Meadow to Polar Lights, hundreds of handcrafted levels slowly grow from cozy 4×4 boards to tricky 8×8 brain-teasers.',
-    'worlds_rail': 'The 30 worlds of Black Sheep',
+    'worlds_title': 'So many worlds to wander through',
+    'worlds_sub': 'From Spring Meadow to Sun Temple, levels slowly grow from cozy 4×4 boards to tricky 10×10 brain-teasers.',
+    'worlds_rail': 'The worlds of Black Sheep',
     'world_alt': '{name}',
     'worlds': {
         'papatya': 'Spring Meadow', 'lavanta': 'Lavender Valley', 'elma': 'Apple Orchard', 'sonbahar': 'Autumn Harvest',
@@ -86,9 +86,10 @@ EN = {
         'saat': 'Clockwork Valley', 'bal': 'Honey Hive', 'yildiz': 'Star Harbor', 'oyuncak': 'Toy Town',
         'masal': 'Story Library', 'porselen': 'Porcelain Court', 'dokuma': 'Weaver’s Land', 'melodi': 'Melody Garden',
         'cay': 'Tea Terraces', 'kagit': 'Paper Kingdom', 'kutup': 'Polar Lights',
+        'nilufer': 'Water Lily Lake', 'ucurtma': 'Kite Hill', 'balon': 'Balloon Pier', 'zeytin': 'Olive Grove', 'kakao': 'Cocoa Farm', 'firin': 'Bakery Lane', 'peynir': 'Cheese Highlands', 'kelebek': 'Butterfly House', 'fosil': 'Fossil Canyon', 'manyetik': 'Magnetic Mountains', 'sabun': 'Soap Bubbles', 'semsiye': 'Umbrella Square', 'kalem': 'Pencil Valley', 'satranc': 'Chess Garden', 'maske': 'Mask Carnival', 'posta': 'Post Station', 'dugme': 'Button Workshop', 'renk': 'Color Studio', 'fotograf': 'Photo Town', 'tuz': 'Salt Flats', 'kaplica': 'Hot Spring Garden', 'ruzgar': 'Windy City', 'gokkusagi': 'Rainbow Falls', 'deniz': 'Lighthouse Cape', 'kehribar': 'Amber Workshop', 'yagmur': 'Rain Station', 'kasif': 'Explorer’s Camp', 'bonsai': 'Bonsai Courtyard', 'cakil': 'Pebble Mosaic', 'gunes': 'Sun Temple',
     },
-    'stats': [('30', 'themed worlds', None), ('Hundreds', 'of handcrafted levels', 'of levels'),
-              ('4×4 → 8×8', 'boards that grow with you', None), ('Daily', 'a new puzzle, every day', None)],
+    'stats': [('Many', 'themed worlds to explore', None), ('Endless', 'levels to solve', 'levels'),
+              ('4×4 → 10×10', 'boards that grow with you', None), ('Daily', 'a new puzzle, every day', None)],
 
     'cozy_eyebrow': 'MADE TO BE COZY',
     'cozy_title': 'Your calm five minutes',
@@ -196,7 +197,7 @@ TR = {
     'locale': 'tr_TR',
     'brand': 'Kara Koyun',
     'home_title': 'Kara Koyun: Mantık Bulmacası, koyunlu ve sakin bir zekâ oyunu',
-    'home_desc': 'Tahtayı siyah ve beyaz koyunlarla doldur, üç basit kurala uy ve elle hazırlanmış yüzlerce bölümü çöz. iPhone ve iPad’de ücretsiz.',
+    'home_desc': 'Tahtayı siyah ve beyaz koyunlarla doldur, üç basit kurala uy ve birçok bölgedeki sayısız bölümü çöz. iPhone ve iPad’de ücretsiz.',
     'logo_alt': 'Kara Koyun',
     'skip': 'İçeriğe geç',
 
@@ -215,7 +216,7 @@ TR = {
     'hero_chip': 'Sakin bir mantık bulmacası',
     'hero_title': ['Her sürüye bir', 'kara koyun lazım.'],
     'hero_title_m': ['Her sürüye', 'bir kara', 'koyun lazım.'],
-    'hero_sub': 'Tahtayı siyah ve beyaz koyunlarla doldur, üç basit kurala uy ve elle hazırlanmış yüzlerce bölümü çöz.',
+    'hero_sub': 'Tahtayı siyah ve beyaz koyunlarla doldur, üç basit kurala uy ve birçok bölgedeki sayısız bölümü çöz.',
     'hero_note': 'Oynaması ücretsiz · Hesap gerekmez · 9 dil',
     'hero_scene': 'Çalıların arkasından bakan koyunlar',
     'peek_1': 'Göz kırpan siyah koyuna selam ver',
@@ -233,7 +234,7 @@ TR = {
 
     'how_eyebrow': 'NASIL OYNANIR',
     'how_title': 'Üç kural. Bitmeyen “buldum!”',
-    'how_sub': 'Bir dakikada öğrenilir, yüzlerce bölüm boyunca keyif verir. Her bulmacanın tek bir çözümü var: tahmin yok, yalnızca mantık.',
+    'how_sub': 'Bir dakikada öğrenilir, bölüm bölüm keyif verir. Her bulmacanın tek bir çözümü var: tahmin yok, yalnızca mantık.',
     'rules': [
         ('Sürüyü dengele', 'Her satır ve sütunda aynı sayıda siyah ve beyaz koyun olur.',
          'Doğru: beyaz, siyah, beyaz, siyah'),
@@ -263,9 +264,9 @@ TR = {
     'phone_tabs': ['Ana Sayfa', 'Harita', 'Mağaza'],
 
     'worlds_eyebrow': 'BÖLGELER',
-    'worlds_title': 'Gezilecek 30 bölge',
-    'worlds_sub': 'Bahar Çayırı’ndan Kutup Işıkları’na: rahat 4×4 tahtalardan zorlu 8×8 bulmacalara yavaş yavaş büyüyen, elle hazırlanmış yüzlerce bölüm.',
-    'worlds_rail': 'Kara Koyun’un 30 bölgesi',
+    'worlds_title': 'Gezilecek bir sürü bölge',
+    'worlds_sub': 'Bahar Çayırı’ndan Güneş Tapınağı’na: rahat 4×4 tahtalardan zorlu 10×10 bulmacalara yavaş yavaş büyüyen bölümler.',
+    'worlds_rail': 'Kara Koyun’un bölgeleri',
     'world_alt': '{name}',
     'worlds': {
         'papatya': 'Bahar Çayırı', 'lavanta': 'Lavanta Vadisi', 'elma': 'Elma Bahçesi', 'sonbahar': 'Hasat Zamanı',
@@ -276,9 +277,10 @@ TR = {
         'bal': 'Bal Peteği', 'yildiz': 'Yıldız Limanı', 'oyuncak': 'Oyuncak Kasabası', 'masal': 'Masal Kütüphanesi',
         'porselen': 'Porselen Avlu', 'dokuma': 'Dokuma Diyarı', 'melodi': 'Melodi Bahçesi', 'cay': 'Çay Terasları',
         'kagit': 'Kağıt Krallığı', 'kutup': 'Kutup Işıkları',
+        'nilufer': 'Nilüfer Gölü', 'ucurtma': 'Uçurtma Tepesi', 'balon': 'Balon İskelesi', 'zeytin': 'Zeytin Korusu', 'kakao': 'Kakao Çiftliği', 'firin': 'Fırın Sokağı', 'peynir': 'Peynir Yaylası', 'kelebek': 'Kelebek Serası', 'fosil': 'Fosil Kanyonu', 'manyetik': 'Manyetik Dağlar', 'sabun': 'Sabun Köpüğü', 'semsiye': 'Şemsiye Meydanı', 'kalem': 'Kalem Vadisi', 'satranc': 'Satranç Bahçesi', 'maske': 'Maske Karnavalı', 'posta': 'Posta Durağı', 'dugme': 'Düğme Atölyesi', 'renk': 'Renk Atölyesi', 'fotograf': 'Fotoğraf Kasabası', 'tuz': 'Tuz Düzlüğü', 'kaplica': 'Kaplıca Bahçesi', 'ruzgar': 'Rüzgâr Şehri', 'gokkusagi': 'Gökkuşağı Şelalesi', 'deniz': 'Deniz Feneri', 'kehribar': 'Kehribar Atölyesi', 'yagmur': 'Yağmur İstasyonu', 'kasif': 'Kâşif Kampı', 'bonsai': 'Bonsai Avlusu', 'cakil': 'Çakıl Mozaiği', 'gunes': 'Güneş Tapınağı',
     },
-    'stats': [('30', 'temalı bölge', None), ('Yüzlerce', 'elle hazırlanmış bölüm', 'bölüm'),
-              ('4×4 → 8×8', 'seninle büyüyen tahtalar', None), ('Her gün', 'yeni bir bulmaca', None)],
+    'stats': [('Birçok', 'temalı bölge', None), ('Sayısız', 'çözülecek bölüm', 'bölüm'),
+              ('4×4 → 10×10', 'seninle büyüyen tahtalar', None), ('Her gün', 'yeni bir bulmaca', None)],
 
     'cozy_eyebrow': 'KEYİF İÇİN YAPILDI',
     'cozy_title': 'Sakin beş dakikan',

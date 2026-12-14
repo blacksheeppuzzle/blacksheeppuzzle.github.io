@@ -23,10 +23,13 @@ EMAIL = 'blacksheeppuzzle@gmail.com'
 APP_STORE = 'https://apps.apple.com/app/id6834761175'
 LEVEL = json.loads((ROOT / 'assets' / 'data' / 'level-1.json').read_text(encoding='utf-8'))
 
-# The order of the world rail: it starts as the Figma frame does, then the rest of the 30 regions.
-WORLDS = ['papatya', 'elma', 'bal', 'aycicegi', 'oyuncak', 'yildiz', 'karli', 'cay', 'masal', 'kutup',
-          'lavanta', 'sonbahar', 'orman', 'dere', 'kiyi', 'atesbocegi', 'col', 'kristal', 'bulut', 'bambu',
-          'mercan', 'seker', 'volkan', 'mermer', 'mantar', 'saat', 'porselen', 'dokuma', 'melodi', 'kagit']
+# The order of the world rail: it starts as the Figma frame does, then the rest of the 60 regions, old and new worlds taking turns.
+WORLDS = ['papatya', 'nilufer', 'elma', 'ucurtma', 'bal', 'balon', 'aycicegi', 'zeytin', 'oyuncak', 'kakao',
+          'yildiz', 'firin', 'karli', 'peynir', 'cay', 'kelebek', 'masal', 'fosil', 'kutup', 'manyetik',
+          'lavanta', 'sabun', 'sonbahar', 'semsiye', 'orman', 'kalem', 'dere', 'satranc', 'kiyi', 'maske',
+          'atesbocegi', 'posta', 'col', 'dugme', 'kristal', 'renk', 'bulut', 'fotograf', 'bambu', 'tuz',
+          'mercan', 'kaplica', 'seker', 'ruzgar', 'volkan', 'gokkusagi', 'mermer', 'deniz', 'mantar', 'kehribar',
+          'saat', 'yagmur', 'porselen', 'kasif', 'dokuma', 'bonsai', 'melodi', 'cakil', 'kagit', 'gunes']
 
 
 def esc(text):
