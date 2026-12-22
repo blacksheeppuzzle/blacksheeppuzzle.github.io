@@ -37,8 +37,6 @@ EN = {
     'apple_aria': 'Download on the App Store',
     'play_small': 'GET IT ON',
     'play_big': 'Google Play',
-    'play_soon': 'SOON',
-    'play_aria_soon': 'Google Play, coming soon',
     'play_aria_live': 'Get it on Google Play',
 
     'how_eyebrow': 'HOW TO PLAY',
@@ -102,8 +100,6 @@ EN = {
     ],
 
     'cta_title': 'Join the flock',
-    'cta_sub_soon': 'Free on iPhone and iPad. Android is on its way. Scan the code and we’ll send you to the right store.',
-    'cta_sub_soon_m': 'Free on iPhone and iPad. Android is on its way.',
     'cta_sub_live': 'Free on iPhone, iPad and Android. Scan the code and we’ll send you to the right store.',
     'cta_sub_live_m': 'Free on iPhone, iPad and Android.',
     'cta_scan': 'Scan to download',
@@ -161,7 +157,6 @@ EN = {
         'win_mistakes': 'Mistakes {n}',
         'win_hints': 'Hints {n}',
         'win_apple': 'Get it on App Store',
-        'win_play_soon': 'Get it on Google Play',
         'win_play_live': 'Get it on Google Play',
         'win_again': 'Play again',
         'win_sheep': 'A black sheep celebrating',
@@ -170,8 +165,6 @@ EN = {
 
     'get_title': 'Get Black Sheep',
     'get_redirect': 'Taking you to the right store…',
-    'get_android_title': 'Coming soon to Google Play',
-    'get_android_body': 'Black Sheep for Android is on its way. It is free on iPhone and iPad today.',
     'get_android_live_title': 'Get it on Google Play',
     'get_android_live_body': 'Opening Google Play…',
     'get_home': 'Visit the website',
@@ -228,8 +221,6 @@ TR = {
     'apple_aria': 'App Store’dan indir',
     'play_small': 'HEMEN İNDİRİN',
     'play_big': 'Google Play',
-    'play_soon': 'YAKINDA',
-    'play_aria_soon': 'Google Play, yakında',
     'play_aria_live': 'Google Play’den indir',
 
     'how_eyebrow': 'NASIL OYNANIR',
@@ -293,8 +284,6 @@ TR = {
     ],
 
     'cta_title': 'Sürüye katıl',
-    'cta_sub_soon': 'iPhone ve iPad’de ücretsiz. Android yolda. Kodu okut, seni doğru mağazaya götürelim.',
-    'cta_sub_soon_m': 'iPhone ve iPad’de ücretsiz. Android yolda.',
     'cta_sub_live': 'iPhone, iPad ve Android’de ücretsiz. Kodu okut, seni doğru mağazaya götürelim.',
     'cta_sub_live_m': 'iPhone, iPad ve Android’de ücretsiz.',
     'cta_scan': 'İndirmek için okut',
@@ -352,7 +341,6 @@ TR = {
         'win_mistakes': 'Hata {n}',
         'win_hints': 'İpucu {n}',
         'win_apple': 'App Store’dan indir',
-        'win_play_soon': 'Google Play’den indir',
         'win_play_live': 'Google Play’den indir',
         'win_again': 'Tekrar oyna',
         'win_sheep': 'Sevinen siyah koyun',
@@ -361,8 +349,6 @@ TR = {
 
     'get_title': 'Kara Koyun’u indir',
     'get_redirect': 'Seni doğru mağazaya götürüyoruz…',
-    'get_android_title': 'Google Play’e çok yakında',
-    'get_android_body': 'Kara Koyun’un Android sürümü yolda. Bugün iPhone ve iPad’de ücretsiz oynayabilirsin.',
     'get_android_live_title': 'Google Play’den indir',
     'get_android_live_body': 'Google Play açılıyor…',
     'get_home': 'Web sitesine git',

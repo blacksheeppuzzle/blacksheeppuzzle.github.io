@@ -21,6 +21,7 @@ LEGAL = ROOT / 'tools' / 'legal'
 SITE = 'https://blacksheeppuzzle.github.io'
 EMAIL = 'blacksheeppuzzle@gmail.com'
 APP_STORE = 'https://apps.apple.com/app/id6834761175'
+PLAY = 'https://play.google.com/store/apps/details?id=com.blacksheeppuzzle.app'
 LEVEL = json.loads((ROOT / 'assets' / 'data' / 'level-1.json').read_text(encoding='utf-8'))
 
 # The order of the world rail: it starts as the Figma frame does, then the rest of the 60 regions, old and new worlds taking turns.
@@ -110,12 +111,10 @@ def apple_button(base, t, extra_class=''):
 
 
 def play_button(base, t, extra_class=''):
-    # No href until config.js says Android is live; main.js then turns it into a link and drops the pill.
-    return (f'<a class="store store-play bouncy {extra_class}" data-store="play" role="link" aria-disabled="true" '
-            f'tabindex="0" aria-label="{esc(t["play_aria_soon"])}" data-live-label="{esc(t["play_aria_live"])}">'
+    return (f'<a class="store store-play bouncy {extra_class}" data-store="play" href="{PLAY}" '
+            f'aria-label="{esc(t["play_aria_live"])}">'
             f'<img src="{base}assets/img/mark-google-play.svg" width="30" height="30" alt="">'
-            f'<span class="store-text"><small>{t["play_small"]}</small><strong>{t["play_big"]}</strong></span>'
-            f'<span class="soon">{t["play_soon"]}</span></a>')
+            f'<span class="store-text"><small>{t["play_small"]}</small><strong>{t["play_big"]}</strong></span></a>')
 
 
 def lang_pill(t, hrefs):
@@ -426,7 +425,7 @@ def game_phone(base, t):
           <p class="g-win-chips"><span data-mistakes></span><span data-hints></span></p>
           <div class="g-win-buttons">
             <a class="game-btn bouncy" data-win-apple href="{APP_STORE}"><span>{g['win_apple']}</span></a>
-            <a class="game-btn" data-store-game="play" role="link" aria-disabled="true" data-live-label="{esc(g['win_play_live'])}"><span>{g['win_play_soon']}</span></a>
+            <a class="game-btn bouncy" data-win-play href="{PLAY}"><span>{g['win_play_live']}</span></a>
           </div>
         </div>
         <button type="button" class="game-btn game-btn-cream bouncy" data-again><span>{g['win_again']}</span></button>
@@ -557,8 +556,7 @@ def cta_section(base, t):
     <div class="qr-card bouncy"><img src="{base}assets/img/qr-get.svg" width="180" height="180" alt="{esc(t['qr_alt'])}" loading="lazy"><p>{t['cta_scan']}</p></div>
     <div class="cta-copy">
       <h2 id="cta-title">{t['cta_title']}</h2>
-      <p class="when-soon">{sub('soon')}</p>
-      <p class="when-live">{sub('live')}</p>
+      <p>{sub('live')}</p>
       <div class="stores">{apple_button(base, t)}{play_button(base, t)}</div>
     </div>
     <div class="cta-sheep" role="img" aria-label="{esc(t['cta_sheep'])}">
@@ -750,9 +748,9 @@ def legal_page(lang, name):
 def get_page():
     base = '../'
     en, tr = LANGS['en'], LANGS['tr']
-    keys = ('get_title', 'get_redirect', 'get_android_title', 'get_android_body', 'get_android_live_title',
+    keys = ('get_title', 'get_redirect', 'get_android_live_title',
             'get_android_live_body', 'get_home', 'apple_small', 'apple_big', 'apple_aria', 'play_small', 'play_big',
-            'play_soon', 'play_aria_soon', 'play_aria_live', 'modal_sheep')
+            'play_aria_live', 'modal_sheep')
     words = json.dumps({'tr': {k: tr[k] for k in keys}, 'en': {k: en[k] for k in keys}}, ensure_ascii=False).replace('<', '\\u003c')
     config = f'<script src="{base}assets/js/config.js?v={version("assets/js/config.js")}"></script>'
     redirect = f'<script src="{base}assets/js/get.js?v={version("assets/js/get.js")}"></script>'

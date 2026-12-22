@@ -19,9 +19,9 @@
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="application/json" id="get-words">{"tr": {"get_title": "Kara Koyun’u indir", "get_redirect": "Seni doğru mağazaya götürüyoruz…", "get_android_title": "Google Play’e çok yakında", "get_android_body": "Kara Koyun’un Android sürümü yolda. Bugün iPhone ve iPad’de ücretsiz oynayabilirsin.", "get_android_live_title": "Google Play’den indir", "get_android_live_body": "Google Play açılıyor…", "get_home": "Web sitesine git", "apple_small": "Hemen indirin", "apple_big": "App Store", "apple_aria": "App Store’dan indir", "play_small": "HEMEN İNDİRİN", "play_big": "Google Play", "play_soon": "YAKINDA", "play_aria_soon": "Google Play, yakında", "play_aria_live": "Google Play’den indir", "modal_sheep": "Mutlu bir beyaz koyun"}, "en": {"get_title": "Get Black Sheep", "get_redirect": "Taking you to the right store…", "get_android_title": "Coming soon to Google Play", "get_android_body": "Black Sheep for Android is on its way. It is free on iPhone and iPad today.", "get_android_live_title": "Get it on Google Play", "get_android_live_body": "Opening Google Play…", "get_home": "Visit the website", "apple_small": "Download on the", "apple_big": "App Store", "apple_aria": "Download on the App Store", "play_small": "GET IT ON", "play_big": "Google Play", "play_soon": "SOON", "play_aria_soon": "Google Play, coming soon", "play_aria_live": "Get it on Google Play", "modal_sheep": "A happy white sheep"}}</script>
-  <script src="../assets/js/config.js?v=0f8e35a2"></script>
-  <script src="../assets/js/get.js?v=029a65f3"></script>
+  <script type="application/json" id="get-words">{"tr": {"get_title": "Kara Koyun’u indir", "get_redirect": "Seni doğru mağazaya götürüyoruz…", "get_android_live_title": "Google Play’den indir", "get_android_live_body": "Google Play açılıyor…", "get_home": "Web sitesine git", "apple_small": "Hemen indirin", "apple_big": "App Store", "apple_aria": "App Store’dan indir", "play_small": "HEMEN İNDİRİN", "play_big": "Google Play", "play_aria_live": "Google Play’den indir", "modal_sheep": "Mutlu bir beyaz koyun"}, "en": {"get_title": "Get Black Sheep", "get_redirect": "Taking you to the right store…", "get_android_live_title": "Get it on Google Play", "get_android_live_body": "Opening Google Play…", "get_home": "Visit the website", "apple_small": "Download on the", "apple_big": "App Store", "apple_aria": "Download on the App Store", "play_small": "GET IT ON", "play_big": "Google Play", "play_aria_live": "Get it on Google Play", "modal_sheep": "A happy white sheep"}}</script>
+  <script src="../assets/js/config.js?v=083b0a48"></script>
+  <script src="../assets/js/get.js?v=f1659372"></script>
   <style>
 @font-face { font-family: "Baloo 2"; src: url("../assets/fonts/baloo2.woff2") format("woff2"); font-weight: 700 800; font-display: swap; }
 @font-face { font-family: "Nunito"; src: url("../assets/fonts/nunito.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
@@ -71,14 +71,7 @@ section[id], header[id] { scroll-margin-top: 8px; }
 .store small { font-size: 13px; letter-spacing: .26px; }
 .store strong { font-size: 20px; font-weight: 600; letter-spacing: -.2px; }
 .store-apple { background: #fff; border-color: #fff; color: #000; }
-.store-play { background: #0a0708; border-color: #3b3338; color: #fff; padding-right: 12px; }
-.store-play[aria-disabled="true"] { cursor: default; }
-.soon { padding: 5px 10px; border-radius: 99px; background: #f5932a; color: #fff; font: 800 12px/1.1 var(--text); letter-spacing: .48px; }
-.android-live .soon { display: none; }
-.android-live .store-play { padding-right: 28px; }
-.when-live { display: none; }
-.android-live .when-live { display: block; }
-.android-live .when-soon { display: none; }
+.store-play { background: #0a0708; border-color: #3b3338; color: #fff; }
 .pill-orange { display: inline-flex; align-items: center; justify-content: center; padding: 12px 26px 14px; border: 2px solid #d9660f; border-radius: 99px; background: linear-gradient(#ffb14e, #f5932a); box-shadow: inset 0 -5px 0 rgba(217, 102, 15, .48); color: #fff; font: 800 20px/1.1 var(--head); text-shadow: 0 1px 2px rgba(122, 52, 0, .35); white-space: nowrap; }
 .nav { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 1200px; margin: 0 auto; padding: 8px 0; }
 .logo { display: block; flex: none; }
@@ -130,11 +123,9 @@ dialog.closing::backdrop { animation: fade .25s ease reverse both; }
 .modal-or::before, .modal-or::after { content: ""; width: 90px; max-width: 14vw; height: 2px; background: #e8c9a0; }
 .stores-modal { justify-content: center; gap: 12px; }
 .stores-modal .store { min-height: 52px; gap: 11px; padding: 9px 22px 9px 18px; border-radius: 15px; }
-.stores-modal .store-play { padding-right: 10px; }
 .stores-modal .store img { width: 25px; height: 25px; }
 .stores-modal .store small { font-size: 10.7px; }
 .stores-modal .store strong { font-size: 16.4px; }
-.stores-modal .soon { font-size: 10px; padding: 4px 8px; }
 @media (max-height: 860px) {
 .modal[open] { padding-top: 76px; }
 .modal-card { gap: 12px; padding: 66px 32px 24px; }
@@ -174,11 +165,9 @@ dialog.closing::backdrop { animation: fade .25s ease reverse both; }
 .foot-col li a { font-size: 15px; }
 .stores { flex-direction: column; align-items: center; gap: 10px; }
 .stores .store { min-height: 54px; gap: 12px; padding: 10px 24px 10px 19px; border-radius: 15.5px; }
-.stores .store-play { padding-right: 10px; }
 .stores .store img { width: 26px; height: 26px; }
 .stores .store small { font-size: 11.2px; }
 .stores .store strong { font-size: 17.2px; }
-.stores .soon { font-size: 10.3px; padding: 4px 8.6px; }
 .modal-card { padding-inline: 22px; }
 .modal-close { right: -8px; }
 }
@@ -205,9 +194,9 @@ html { scroll-behavior: auto; }
   <img src="../assets/img/sheep-hero-white.webp" srcset="../assets/img/sheep-hero-white.webp 1x, ../assets/img/sheep-hero-white@2x.webp 2x" width="150" height="137" alt="A happy white sheep" class="modal-sheep" decoding="async" data-alt="modal_sheep">
   <h1 data-t="get_title">Get Black Sheep</h1>
   <p data-t="get_redirect" class="get-note">Taking you to the right store…</p>
-  <div class="stores"><a class="store store-apple bouncy " data-store="apple" href="https://apps.apple.com/app/id6834761175" aria-label="Download on the App Store"><img src="../assets/img/mark-apple.svg" width="30" height="30" alt=""><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a><a class="store store-play bouncy " data-store="play" role="link" aria-disabled="true" tabindex="0" aria-label="Google Play, coming soon" data-live-label="Get it on Google Play"><img src="../assets/img/mark-google-play.svg" width="30" height="30" alt=""><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span><span class="soon">SOON</span></a></div>
+  <div class="stores"><a class="store store-apple bouncy " data-store="apple" href="https://apps.apple.com/app/id6834761175" aria-label="Download on the App Store"><img src="../assets/img/mark-apple.svg" width="30" height="30" alt=""><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a><a class="store store-play bouncy " data-store="play" href="https://play.google.com/store/apps/details?id=com.blacksheeppuzzle.app" aria-label="Get it on Google Play"><img src="../assets/img/mark-google-play.svg" width="30" height="30" alt=""><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span></a></div>
   <a class="get-home bouncy" href="../en/" data-t="get_home">Visit the website</a>
 </main>
-<script src="../assets/js/main.js?v=4ed57b1f" defer></script>
+<script src="../assets/js/main.js?v=f37e1346" defer></script>
 </body>
 </html>

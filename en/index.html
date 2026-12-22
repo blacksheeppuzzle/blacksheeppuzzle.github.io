@@ -72,14 +72,7 @@ section[id], header[id] { scroll-margin-top: 8px; }
 .store small { font-size: 13px; letter-spacing: .26px; }
 .store strong { font-size: 20px; font-weight: 600; letter-spacing: -.2px; }
 .store-apple { background: #fff; border-color: #fff; color: #000; }
-.store-play { background: #0a0708; border-color: #3b3338; color: #fff; padding-right: 12px; }
-.store-play[aria-disabled="true"] { cursor: default; }
-.soon { padding: 5px 10px; border-radius: 99px; background: #f5932a; color: #fff; font: 800 12px/1.1 var(--text); letter-spacing: .48px; }
-.android-live .soon { display: none; }
-.android-live .store-play { padding-right: 28px; }
-.when-live { display: none; }
-.android-live .when-live { display: block; }
-.android-live .when-soon { display: none; }
+.store-play { background: #0a0708; border-color: #3b3338; color: #fff; }
 .pill-orange { display: inline-flex; align-items: center; justify-content: center; padding: 12px 26px 14px; border: 2px solid #d9660f; border-radius: 99px; background: linear-gradient(#ffb14e, #f5932a); box-shadow: inset 0 -5px 0 rgba(217, 102, 15, .48); color: #fff; font: 800 20px/1.1 var(--head); text-shadow: 0 1px 2px rgba(122, 52, 0, .35); white-space: nowrap; }
 .nav { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 1200px; margin: 0 auto; padding: 8px 0; }
 .logo { display: block; flex: none; }
@@ -131,11 +124,9 @@ dialog.closing::backdrop { animation: fade .25s ease reverse both; }
 .modal-or::before, .modal-or::after { content: ""; width: 90px; max-width: 14vw; height: 2px; background: #e8c9a0; }
 .stores-modal { justify-content: center; gap: 12px; }
 .stores-modal .store { min-height: 52px; gap: 11px; padding: 9px 22px 9px 18px; border-radius: 15px; }
-.stores-modal .store-play { padding-right: 10px; }
 .stores-modal .store img { width: 25px; height: 25px; }
 .stores-modal .store small { font-size: 10.7px; }
 .stores-modal .store strong { font-size: 16.4px; }
-.stores-modal .soon { font-size: 10px; padding: 4px 8px; }
 @media (max-height: 860px) {
 .modal[open] { padding-top: 76px; }
 .modal-card { gap: 12px; padding: 66px 32px 24px; }
@@ -175,11 +166,9 @@ dialog.closing::backdrop { animation: fade .25s ease reverse both; }
 .foot-col li a { font-size: 15px; }
 .stores { flex-direction: column; align-items: center; gap: 10px; }
 .stores .store { min-height: 54px; gap: 12px; padding: 10px 24px 10px 19px; border-radius: 15.5px; }
-.stores .store-play { padding-right: 10px; }
 .stores .store img { width: 26px; height: 26px; }
 .stores .store small { font-size: 11.2px; }
 .stores .store strong { font-size: 17.2px; }
-.stores .soon { font-size: 10.3px; padding: 4px 8.6px; }
 .modal-card { padding-inline: 22px; }
 .modal-close { right: -8px; }
 }
@@ -657,7 +646,6 @@ button.game-btn:active { scale: .95; translate: 0 0; transition-duration: .09s; 
 .g-win-chips span { padding: calc(3 * var(--w)) calc(10 * var(--w)); border-radius: 99px; background: #fff; font-weight: 800; font-size: calc(13 * var(--w)); }
 .g-win-buttons { position: relative; display: flex; flex-direction: column; align-items: center; gap: calc(6 * var(--w)); }
 .g-win .game-btn { width: calc(229 * var(--w)); height: calc(70 * var(--w)); font-size: calc(17 * var(--w)); }
-.g-win a.game-btn[aria-disabled="true"] { cursor: default; opacity: .5; }
 .g-win .game-btn-cream { width: calc(220 * var(--w)); height: calc(60 * var(--w)); }
 .confetti { position: absolute; left: 50%; top: 38%; pointer-events: none; z-index: 2; }
 .confetti i { position: absolute; width: calc(7 * var(--u)); height: calc(12 * var(--u)); border-radius: 2px; animation: bit 1.4s cubic-bezier(.15, .7, .5, 1) .15s both; }
@@ -704,7 +692,7 @@ button.game-btn:active { scale: .95; translate: 0 0; transition-duration: .09s; 
     <p class="chip"><img src="../assets/img/icon-puzzle.svg" width="16" height="16" alt="">A cozy logic puzzle</p>
     <h1><span class="wide"><span>Every flock needs</span> <span>a black sheep.</span></span><span class="narrow"><span>Every flock</span> <span>needs a</span> <span>black sheep.</span></span></h1>
     <p class="hero-sub">Fill the board with black and white sheep, follow three simple rules, and solve lots of levels across many worlds.</p>
-    <div class="stores"><a class="store store-apple bouncy " data-store="apple" href="https://apps.apple.com/app/id6834761175" aria-label="Download on the App Store"><img src="../assets/img/mark-apple.svg" width="30" height="30" alt=""><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a><a class="store store-play bouncy " data-store="play" role="link" aria-disabled="true" tabindex="0" aria-label="Google Play, coming soon" data-live-label="Get it on Google Play"><img src="../assets/img/mark-google-play.svg" width="30" height="30" alt=""><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span><span class="soon">SOON</span></a></div>
+    <div class="stores"><a class="store store-apple bouncy " data-store="apple" href="https://apps.apple.com/app/id6834761175" aria-label="Download on the App Store"><img src="../assets/img/mark-apple.svg" width="30" height="30" alt=""><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a><a class="store store-play bouncy " data-store="play" href="https://play.google.com/store/apps/details?id=com.blacksheeppuzzle.app" aria-label="Get it on Google Play"><img src="../assets/img/mark-google-play.svg" width="30" height="30" alt=""><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span></a></div>
     <p class="hero-note">Free to play · No account needed · 9 languages</p>
   </div>
   <div class="meadow" role="group" aria-label="Sheep peeking out from the bushes">
@@ -772,7 +760,7 @@ button.game-btn:active { scale: .95; translate: 0 0; transition-duration: .09s; 
           <p class="g-win-chips"><span data-mistakes></span><span data-hints></span></p>
           <div class="g-win-buttons">
             <a class="game-btn bouncy" data-win-apple href="https://apps.apple.com/app/id6834761175"><span>Get it on App Store</span></a>
-            <a class="game-btn" data-store-game="play" role="link" aria-disabled="true" data-live-label="Get it on Google Play"><span>Get it on Google Play</span></a>
+            <a class="game-btn bouncy" data-win-play href="https://play.google.com/store/apps/details?id=com.blacksheeppuzzle.app"><span>Get it on Google Play</span></a>
           </div>
         </div>
         <button type="button" class="game-btn game-btn-cream bouncy" data-again><span>Play again</span></button>
@@ -780,7 +768,7 @@ button.game-btn:active { scale: .95; translate: 0 0; transition-duration: .09s; 
     </div>
   </div></div>
 </div>
-<script type="application/json" id="game-data">{"level":{"id":1,"rows":4,"cols":4,"fixed":[[0,1,"B"],[1,2,"W"],[2,1,"W"],[2,2,"B"],[2,3,"W"],[3,0,"B"],[3,2,"W"],[3,3,"B"]],"eq":[],"x":[],"sol":"WBBWWBWBBWBWBWWB"},"assets":"../assets/img/","text":{"phone_label":"Playable mini game: a 4 by 4 Black Sheep puzzle","level":"Level {n}","play_now":"Play now","rules":"Rules","hint":"Hint","restart":"Restart","board":"Puzzle board","cell":"Row {row}, column {col}, {state}","empty":"empty","white":"white sheep","black":"black sheep","fixed":"fixed","locked":"revealed by a hint","sign_eq":"Rope: the same colour","sign_x":"Cloud: different colours","chip_sibling":["Siblings","same colour"],"chip_sulking":["Sulking","different colours"],"chip_help":"Tap: white · again: black","color_white":"white","color_black":"black","violation_no_fighting":"Three {color} sheep side by side start a fight!","violation_balance_row":"Too many {color} sheep in this row!","violation_balance_column":"Too many {color} sheep in this column!","violation_sibling":"Siblings (=) must be the same colour!","violation_sulking":"Sulking sheep (×) must be different colours!","violation_balance_hint":"Each row and column is half white, half black.","hint_given":"Hint: row {row}, column {col} is a {state}.","rules_title":"How to Play?","rule_list":[["balance","Balance","Every row and column is half white sheep, half black sheep."],["no_fighting","No fighting","Three sheep of the same colour never stand side by side: they fight!"],["sibling","Siblings =","Two cells tied with a rope are always the same colour."],["sulking","Sulking ×","Two cells split by a cloud are always different colours."]],"controls_title":"Controls","controls":["Tap an empty cell → white sheep","Tap it again → black sheep","Tap once more → empty again","Fenced sheep never move"],"keys":"Keyboard: arrow keys to move, space to tap.","got_it":"Got it","win_title":"Level Complete!","win_mistakes":"Mistakes {n}","win_hints":"Hints {n}","win_apple":"Get it on App Store","win_play_soon":"Get it on Google Play","win_play_live":"Get it on Google Play","win_again":"Play again","win_sheep":"A black sheep celebrating","win_announce":"Level complete! Every sheep is in the right place."}}</script>
+<script type="application/json" id="game-data">{"level":{"id":1,"rows":4,"cols":4,"fixed":[[0,1,"B"],[1,2,"W"],[2,1,"W"],[2,2,"B"],[2,3,"W"],[3,0,"B"],[3,2,"W"],[3,3,"B"]],"eq":[],"x":[],"sol":"WBBWWBWBBWBWBWWB"},"assets":"../assets/img/","text":{"phone_label":"Playable mini game: a 4 by 4 Black Sheep puzzle","level":"Level {n}","play_now":"Play now","rules":"Rules","hint":"Hint","restart":"Restart","board":"Puzzle board","cell":"Row {row}, column {col}, {state}","empty":"empty","white":"white sheep","black":"black sheep","fixed":"fixed","locked":"revealed by a hint","sign_eq":"Rope: the same colour","sign_x":"Cloud: different colours","chip_sibling":["Siblings","same colour"],"chip_sulking":["Sulking","different colours"],"chip_help":"Tap: white · again: black","color_white":"white","color_black":"black","violation_no_fighting":"Three {color} sheep side by side start a fight!","violation_balance_row":"Too many {color} sheep in this row!","violation_balance_column":"Too many {color} sheep in this column!","violation_sibling":"Siblings (=) must be the same colour!","violation_sulking":"Sulking sheep (×) must be different colours!","violation_balance_hint":"Each row and column is half white, half black.","hint_given":"Hint: row {row}, column {col} is a {state}.","rules_title":"How to Play?","rule_list":[["balance","Balance","Every row and column is half white sheep, half black sheep."],["no_fighting","No fighting","Three sheep of the same colour never stand side by side: they fight!"],["sibling","Siblings =","Two cells tied with a rope are always the same colour."],["sulking","Sulking ×","Two cells split by a cloud are always different colours."]],"controls_title":"Controls","controls":["Tap an empty cell → white sheep","Tap it again → black sheep","Tap once more → empty again","Fenced sheep never move"],"keys":"Keyboard: arrow keys to move, space to tap.","got_it":"Got it","win_title":"Level Complete!","win_mistakes":"Mistakes {n}","win_hints":"Hints {n}","win_apple":"Get it on App Store","win_play_live":"Get it on Google Play","win_again":"Play again","win_sheep":"A black sheep celebrating","win_announce":"Level complete! Every sheep is in the right place."}}</script>
     </div>
     <ol class="rule-cards"><li data-pop style="--d:0.00s"><article class="rule-card bouncy">
           <div class="rill" role="img" aria-label="Allowed: white, black, white, black"><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-white-normal.webp" srcset="../assets/img/cell-white-normal.webp 1x, ../assets/img/cell-white-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><span class="mcell "><img src="../assets/img/tile-normal.webp" srcset="../assets/img/tile-normal.webp 1x, ../assets/img/tile-normal@2x.webp 2x" width="46" height="46" alt="" class="mt" loading="lazy" decoding="async"><img src="../assets/img/cell-black-normal.webp" srcset="../assets/img/cell-black-normal.webp 1x, ../assets/img/cell-black-normal@2x.webp 2x" width="42" height="42" alt="" class="ms" loading="lazy" decoding="async"></span><img src="../assets/img/badge-check.webp" srcset="../assets/img/badge-check.webp 1x, ../assets/img/badge-check@2x.webp 2x" width="30" height="30" alt="" class="rbadge" loading="lazy" decoding="async"></div>
@@ -869,9 +857,8 @@ button.game-btn:active { scale: .95; translate: 0 0; transition-duration: .09s; 
     <div class="qr-card bouncy"><img src="../assets/img/qr-get.svg" width="180" height="180" alt="QR code that opens blacksheeppuzzle.github.io/get" loading="lazy"><p>Scan to download</p></div>
     <div class="cta-copy">
       <h2 id="cta-title">Join the flock</h2>
-      <p class="when-soon"><span class="wide">Free on iPhone and iPad. Android is on its way. Scan the code and we’ll send you to the right store.</span><span class="narrow">Free on iPhone and iPad. Android is on its way.</span></p>
-      <p class="when-live"><span class="wide">Free on iPhone, iPad and Android. Scan the code and we’ll send you to the right store.</span><span class="narrow">Free on iPhone, iPad and Android.</span></p>
-      <div class="stores"><a class="store store-apple bouncy " data-store="apple" href="https://apps.apple.com/app/id6834761175" aria-label="Download on the App Store"><img src="../assets/img/mark-apple.svg" width="30" height="30" alt=""><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a><a class="store store-play bouncy " data-store="play" role="link" aria-disabled="true" tabindex="0" aria-label="Google Play, coming soon" data-live-label="Get it on Google Play"><img src="../assets/img/mark-google-play.svg" width="30" height="30" alt=""><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span><span class="soon">SOON</span></a></div>
+      <p><span class="wide">Free on iPhone, iPad and Android. Scan the code and we’ll send you to the right store.</span><span class="narrow">Free on iPhone, iPad and Android.</span></p>
+      <div class="stores"><a class="store store-apple bouncy " data-store="apple" href="https://apps.apple.com/app/id6834761175" aria-label="Download on the App Store"><img src="../assets/img/mark-apple.svg" width="30" height="30" alt=""><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a><a class="store store-play bouncy " data-store="play" href="https://play.google.com/store/apps/details?id=com.blacksheeppuzzle.app" aria-label="Get it on Google Play"><img src="../assets/img/mark-google-play.svg" width="30" height="30" alt=""><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span></a></div>
     </div>
     <div class="cta-sheep" role="img" aria-label="Two sheep peeking up">
       <span class="peeker peeker-black"><img src="../assets/img/sheep-hero-black.webp" srcset="../assets/img/sheep-hero-black.webp 1x, ../assets/img/sheep-hero-black@2x.webp 2x" width="214" height="196" alt="" loading="lazy" decoding="async"></span>
@@ -915,12 +902,12 @@ button.game-btn:active { scale: .95; translate: 0 0; transition-duration: .09s; 
     <p class="modal-sub">Scan with your phone camera and we’ll open the right store for your device.</p>
     <div class="qr-box"><img src="../assets/img/qr-get.svg" width="220" height="220" alt="QR code that opens blacksheeppuzzle.github.io/get" loading="lazy"></div>
     <p class="modal-or"><span>or tap a store</span></p>
-    <div class="stores stores-modal"><a class="store store-apple bouncy " data-store="apple" href="https://apps.apple.com/app/id6834761175" aria-label="Download on the App Store"><img src="../assets/img/mark-apple.svg" width="30" height="30" alt=""><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a><a class="store store-play bouncy " data-store="play" role="link" aria-disabled="true" tabindex="0" aria-label="Google Play, coming soon" data-live-label="Get it on Google Play"><img src="../assets/img/mark-google-play.svg" width="30" height="30" alt=""><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span><span class="soon">SOON</span></a></div>
+    <div class="stores stores-modal"><a class="store store-apple bouncy " data-store="apple" href="https://apps.apple.com/app/id6834761175" aria-label="Download on the App Store"><img src="../assets/img/mark-apple.svg" width="30" height="30" alt=""><span class="store-text"><small>Download on the</small><strong>App Store</strong></span></a><a class="store store-play bouncy " data-store="play" href="https://play.google.com/store/apps/details?id=com.blacksheeppuzzle.app" aria-label="Get it on Google Play"><img src="../assets/img/mark-google-play.svg" width="30" height="30" alt=""><span class="store-text"><small>GET IT ON</small><strong>Google Play</strong></span></a></div>
   </div>
 </dialog>
 <button class="sound-btn sound-fab bouncy" type="button" data-sound-toggle aria-pressed="true" aria-label="Sound"><img src="../assets/img/btn-sound-on.webp" srcset="../assets/img/btn-sound-on.webp 1x, ../assets/img/btn-sound-on@2x.webp 2x" width="56" height="56" alt="" class="s-on" decoding="async"><img src="../assets/img/btn-sound-off.webp" srcset="../assets/img/btn-sound-off.webp 1x, ../assets/img/btn-sound-off@2x.webp 2x" width="56" height="56" alt="" class="s-off" decoding="async"></button>
-<script src="../assets/js/config.js?v=0f8e35a2" defer></script>
-<script src="../assets/js/main.js?v=4ed57b1f" defer></script>
+<script src="../assets/js/config.js?v=083b0a48" defer></script>
+<script src="../assets/js/main.js?v=f37e1346" defer></script>
 <script src="../assets/js/audio.js?v=4182e0c0" defer></script>
 <script src="../assets/js/game.js?v=dbed87bc" defer></script>
 </body>

@@ -19,30 +19,9 @@
     if (ms) el['_t' + cls] = setTimeout(function () { el.classList.remove(cls); }, ms);
   }
 
-  /* ---- Stores (config.js is the single switch) ---- */
+  /* ---- Stores (links come from config.js) ---- */
   $$('a[data-store="apple"], a[data-win-apple]').forEach(function (a) { a.href = config.APP_STORE_URL; });
-  if (config.ANDROID_LIVE) {
-    root.classList.add('android-live');
-    $$('[data-store="play"], [data-store-game="play"]').forEach(function (a) {
-      a.href = config.PLAY_URL;
-      a.removeAttribute('role');
-      a.removeAttribute('aria-disabled');
-      a.removeAttribute('tabindex');
-      var label = a.getAttribute('data-live-label');
-      if (a.hasAttribute('data-store-game')) {
-        a.classList.add('bouncy');
-        a.querySelector('span').textContent = label;
-      } else a.setAttribute('aria-label', label);
-    });
-  } else {
-    // Store badge "soon": a friendly wiggle instead of a dead click. The win card's button is simply disabled.
-    $$('[data-store="play"]').forEach(function (a) {
-      a.addEventListener('click', function () { replay(a, 'nope', 500); });
-      a.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(a, 'nope', 500); }
-      });
-    });
-  }
+  $$('a[data-store="play"], a[data-win-play]').forEach(function (a) { a.href = config.PLAY_URL; });
 
   /* ---- Dialogs with a spring in and out ---- */
   function openDialog(dialog) {

@@ -137,7 +137,6 @@ button.game-btn:active { scale: .95; translate: 0 0; transition-duration: .09s; 
 .g-win-chips span { padding: calc(3 * var(--w)) calc(10 * var(--w)); border-radius: 99px; background: #fff; font-weight: 800; font-size: calc(13 * var(--w)); }
 .g-win-buttons { position: relative; display: flex; flex-direction: column; align-items: center; gap: calc(6 * var(--w)); }
 .g-win .game-btn { width: calc(229 * var(--w)); height: calc(70 * var(--w)); font-size: calc(17 * var(--w)); }
-.g-win a.game-btn[aria-disabled="true"] { cursor: default; opacity: .5; }
 .g-win .game-btn-cream { width: calc(220 * var(--w)); height: calc(60 * var(--w)); }
 .confetti { position: absolute; left: 50%; top: 38%; pointer-events: none; z-index: 2; }
 .confetti i { position: absolute; width: calc(7 * var(--u)); height: calc(12 * var(--u)); border-radius: 2px; animation: bit 1.4s cubic-bezier(.15, .7, .5, 1) .15s both; }
